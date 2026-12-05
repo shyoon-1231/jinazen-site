@@ -60,7 +60,7 @@
         구조화 데이터에 지어낸 값을 넣으면 **검색 결과가 틀린 시간을 말한다.**
      ⚠ 네 쪽이 **같은 블록**을 쓴다 — 회사·사이트·매장은 언어와 무관한 같은 실체다. -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"진아젠 운세그래프","inLanguage":"ko","operatingSystem":"Android","applicationCategory":"LifestyleApplication","description":"명상에서 예술로. 명상아티스트 김진아가 만든 진아젠은 나를 읽고, 마음을 고요히 하고, 삶을 예술로 가꾸는 공간입니다. 속초 영랑해변 체험 공간 · 운세그래프로 읽는 나의 흐름 · 명상차 · 매장 도입.","installUrl":"https://play.google.com/store/apps/details?id=com.jinazen.fortunegraph","url":"https://jinazen.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Organization","name":"진아젠"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"진아젠 운세그래프","inLanguage":"ko","operatingSystem":"Android","applicationCategory":"LifestyleApplication","description":"명상에서 예술로. 명상아티스트 김진아가 만든 진아젠은 나를 읽고, 마음을 고요히 하고, 삶을 예술로 가꾸는 공간입니다. 속초 영랑해변 체험 공간 · 운세그래프로 읽는 나의 흐름 · 명상차 · 도입 · 제휴 문의.","installUrl":"https://play.google.com/store/apps/details?id=com.jinazen.fortunegraph","url":"https://jinazen.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Organization","name":"진아젠"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"진아젠","alternateName":"JINAZEN","url":"https://jinazen.com/","logo":"https://jinazen.com/assets/img/northstar.svg","email":"jina@jinazen.com","telephone":"+82-70-8287-1733","sameAs":["https://play.google.com/store/apps/details?id=com.jinazen.fortunegraph"]}
@@ -72,10 +72,11 @@
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"진아젠 속초","url":"https://jinazen.com/#space","telephone":"+82-70-8287-1733","image":"https://jinazen.com/assets/img/philo_photo.jpg","address":{"@type":"PostalAddress","streetAddress":"영랑해안6길 11","addressLocality":"속초시","addressRegion":"강원특별자치도","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}]}
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/northstar.svg">
-<link rel="stylesheet" href="assets/style.css">
-<!-- 🔴 SITE-43 — 배너 ① 사진(CSS 배경)이 LCP 다. 스타일시트를 다 읽은 뒤에야 발견되므로 미리 받는다. ②③ 그림은 lazy. -->
-<link rel="preload" as="image" href="assets/img/philo_photo.jpg" fetchpriority="high">
-<script src="assets/banner.js" defer></script>
+<!-- 🔴 TASK-SITE-2a (2026-12-06) — 새 메인은 새 모양 파일만 쓴다. style.css 는 다른 언어 · 처리방침 화면의 것이라 고치지 않는다. -->
+<link rel="stylesheet" href="assets/font/pretendard.css">
+<link rel="stylesheet" href="assets/home2.css">
+<!-- 🔴 TASK-SITE-2a — 옛 배너 셋(사진 미리 받기 · banner.js)을 걷었다. 첫 화면의 큰 그림은 황금부리 한 장이다. -->
+<link rel="preload" as="image" href="assets/img/burri_arms_up_640.webp" type="image/webp" fetchpriority="high">
 <!-- 🔴 **머리띠 첫 그림 — 지난번 답을 기억한다** (SITE-55 · 소유자 지적 2026-09-25)
      까닭: 로그인한 손님에게 「로그인」이 먼저 보였다가 「마이페이지」로 바뀌었다.
      🔴 이 한 줄이 **첫 그림 전에** 기억(jz_login_hint 하나 · 값 1 또는 0)을 읽어 html 에 표시를 붙인다:
@@ -90,513 +91,137 @@
      🔴 숫자를 HTML 에 박아 두지 않는다 — 못 읽음 · 2초 초과 · 스크립트 꺼짐이면 「구매하기」 · 가격 칸 빈 칸 그대로.
      🔴 머리띠 로그인(위 두 줄)과 **따로 돈다** — 서로의 결과를 읽지 않는다. 자세한 규칙은 assets/price.js 머리말. -->
 <script src="assets/price.js" defer></script>
-<!-- 🔴 SITE-40 — 히어로 그림 preload 를 걷었다. 그 그림은 여섯째 섹션(#app)으로 내려가 첫 화면 밖이고
-     `loading=lazy` 다. 첫 화면의 큰 그림은 이제 사진 띠 배경(philo_photo.jpg · CSS 배경)이다. -->
 <script>if(new URLSearchParams(location.search).get("mode")==="privacy")location.replace("privacy/");</script>
+<!-- 🔴 TASK-SITE-2a — 전문가용 앱 · 도입 · 문의 구역을 /business/ 로 옮겼다. 옛 주소 조각으로 온 손님을 그리로 보낸다. -->
+<script>(function(){var m={"#app":"app","#store":"top","#contact":"contact"}[location.hash];if(m)location.replace("business/#"+m)})();</script>
 </head>
 <body>
 <a class="skip" href="#top">본문으로 건너뛰기</a>
-<header class="nav"><div class="wrap">
-<a class="brand" href="#top"><img src="assets/img/northstar.svg" alt="" width="200" height="200">JINAZEN</a>
-<nav class="menu">
-<!-- 🔴 **메뉴 차례를 바꿨다 — 공간이 둘째** (SITE-52 §1 · 소유자 확정 2026-09-25)
-     「진아젠은 명상에서 예술로의 공간이다 — 공간을 앞으로」
-     🔴 **라벨은 한 글자도 안 바꿨다. 차례만 바꿨다.**
-     ~~SITE-46 §1 (소유자 확정 2026-09-23) — 차례는 **제품 둘을 나란히**:
-       진아젠 · 개인용 · 전문가용 · 공간 · 매장 도입 · 문의하기.
-       ⚠ 섹션 차례와 **일부러 어긋난다.** 메뉴는 「무엇을 파는가」를 먼저 보여 준다~~
-     🔴 위 확정이 그 판정을 뒤집었다. **지우지 않는다** — 왜 한 번 그랬는지가 남아야 한다.
-     ⚠ 이제 메뉴 차례와 섹션 차례가 **같다**(공간이 둘째). SITE-46 이 일부러 어긋나게 둔 것을 되돌린 셈이다. -->
-<!-- 🔴 SITE-46 §1 (소유자 확정 2026-09-23) — 차례는 **제품 둘을 나란히**:
-     진아젠 · 개인용 · 전문가용 · 공간 · 매장 도입 · 문의하기.
-     ⚠ 섹션 차례(개인용 → 공간 → 전문가용)와 **일부러 어긋난다.** 메뉴는 「무엇을 파는가」를 먼저 보여 주고,
-       페이지는 「읽는 차례」로 둔다 — 소유자가 그렇게 확정했다.
-     ~~SITE-40 §3 — 차례는 DOM 순서(섹션 차례)를 따른다. 소유자 제안(운세그래프·공간)을 한 칸 바꿨다.~~
-       🔴 위 확정이 그 판정을 뒤집었다. **지우지 않는다** — 왜 한 번 바꿨다가 되돌렸는지가 남아야 한다.
-     「명상아티스트」 · 「회사소개」 가 빠졌다. 회사소개는 푸터 링크로 옮겼다. 폰(760px 이하)에서는 여전히 안 그려진다. -->
-<a href="#philosophy">진아젠</a>
-<a href="#space">공간</a>
-<a href="https://jinazen.com/report/">개인용</a>
-<a href="#app">전문가용</a>
-<a href="#store">매장 도입</a>
-<a href="#contact">문의하기</a>
-<!-- 🔴 SITE-47 §2 — 「마이페이지」 (WEB-52 §4-6 판정 **(가)** · 확정 ⑦ · 소유자 2026-09-24)
-     🔴 **늘 보인다.** 홈페이지는 로그인 여부를 **모른다** — 물으려면 쪽마다 원본을 한 번씩 두드려야 하고
-        글자가 깜박인다. 비로그인이 누르면 앱이 로그인 화면으로 보내고 끝나면 여기로 돌아온다.
-     🔴 **빗금으로 끝난다**(`/mypage/` · WEB-54 §0 ②) — 빗금 없는 주소는 앱이 301 이다.
-     🔴 새 창으로 열지 않는다 — 같은 창이다(`target` 없음).
-     ⚠ 차례는 **맨 끝**이다. 앞의 여섯은 SITE-46 에서 소유자가 확정한 차례라 **한 칸도 안 건드렸고**,
-       이것은 섹션이 아니라 **계정 입구**라 언어 전환 옆에 붙였다.
-     ⚠ 폰(760px 이하)에서는 **이 칸만** 보인다 — `assets/style.css` 의 `.menu>a:not(.mypage)`. -->
-<!-- 🔴 **「로그인」이 기본이다 — 로그인한 손님에게만 「마이페이지」** (SITE-50 §1 · 소유자 지적 2026-09-25)
-     ~~위 SITE-47 판정 (가) 「늘 보인다」~~ — 🔴 WEB-70 이 `/report/auth/me` 를 열어 판정 (나)가 가능해졌다.
-        소유자 지적: 로그인 전에도 「마이페이지」가 보였다. 위 주석은 **지우지 않는다** — 왜 한 번
-        늘 「마이페이지」였는지가 남아야 다음 사람이 같은 것을 또 묻지 않는다.
-     🔴 기본 글자·링크는 「로그인」 · `/login/?next=/mypage/` — 스크립트가 꺼져도 이대로 맞다
-        (이미 로그인한 손님이 눌러도 웹이 마이페이지로 보낸다).
-     🔴 `assets/account.js` 가 물어 답이 정확히 loggedIn 참 하나일 때만 「마이페이지」 · `/mypage/` 로 바꾼다.
-        실패 · 2초 초과 · 모양이 다르면 「로그인」 그대로다.
-     🔴 칸 폭 고정 — 두 라벨을 같은 칸에 겹쳐 두고 하나만 보인다(`assets/style.css` 의 SITE-50 규칙).
-        글자가 바뀌어도 머리띠가 흔들리지 않는다. -->
-<a class="mypage" href="https://jinazen.com/login/?next=/mypage/" data-in-href="https://jinazen.com/mypage/"><span class="acct-out">로그인</span><span class="acct-in">마이페이지</span></a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./" aria-label="진아젠 마법사의 집 — 첫 화면"><img src="assets/img/jinazen_logo_515x188.png" alt="JINAZEN 진아젠" width="515" height="188"><span class="sub">마법사의 집</span></a>
+<nav class="menu" aria-label="메뉴">
+<a class="m" href="#fortune">운세 보기</a>
+<a class="m" href="#consult">상담</a>
+<a class="m" href="#learn">배우기</a>
+<a class="m" href="#shop">쇼핑</a>
+<a class="m" href="#story">진아젠 이야기</a>
+<!-- 「마이」 또는 「로그인」 하나만 — 기본은 「로그인」, 로그인한 손님에게만 assets/account.js 가 「마이」 로 바꾼다(묻는 곳 /report/auth/me). -->
+<a class="mypage" href="https://jinazen.com/login/?next=/mypage/" data-in-href="https://jinazen.com/mypage/"><span class="acct-out">로그인</span><span class="acct-in">마이</span></a>
 </nav>
-<!-- 🔴 **「中文」을 더했다** (SITE-52 §6 · SITE-51 §3 판정 · 소유자 확정 2026-09-25)
-     ⚠ 그냥 더하면 **en 쪽이 761~777px 에서 두 줄**이 된다(SITE-51 실측 · 여유 8.3 → 0.0).
-     🔴 그래서 **선택지 A+C** 를 함께 넣었다 — 언어 칸 틈 10→6px · 메뉴 틈 16→12px(≤900px).
-        `assets/style.css` 의 두 규칙이고, **토큰은 한 자도 안 바꿨다.** -->
-<div class="lang"><b>KO</b><a href="en/">EN</a><a href="ja/">JA</a><a href="zh/">中文</a></div>
+<div class="lang" aria-label="언어"><b>KO</b><a href="en/">EN</a><a href="ja/">JA</a><a href="zh/">中文</a></div>
+<details class="more"><summary aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+<div class="sheet">
+<a href="#fortune">운세 보기</a><a href="#consult">상담</a><a href="#learn">배우기</a><a href="#shop">쇼핑</a><a href="#story">진아젠 이야기</a>
+<div class="langs"><b>KO</b><a href="en/">EN</a><a href="ja/">JA</a><a href="zh/">中文</a></div>
+</div></details>
 </div></header>
 <main id="top">
+<!-- ══ 첫 화면 (TASK-SITE-2a) ══
+     큰 제목은 대표 확정 글자 그대로. 보조 글 · 작은 글은 구성안 4.
+     🔴 생년월일 칸은 마법사의 집 무료 운명수 길(POST /report/house/num)로 보낸다 — 그 길이 받는 이름 그대로:
+        calendarType(양력|음력) · birth_year · birth_month · birth_day · isLeapMonth(1). 웹 코드는 고치지 않았다.
+     🔴 주소는 절대 주소다 — 미리 보기 주소(pages.dev)에서도 운영 웹으로 간다.
+     🔴 황금부리는 자세 08(두 팔 올림) 한 장 — 크기(1000×1125 → 640×720 · 같은 비율)와 형식(PNG → WebP)만 줄였다. -->
+<section class="hero"><div class="wrap">
+<img class="duck" src="assets/img/burri_arms_up_640.webp" alt="황금부리" width="640" height="720" fetchpriority="high">
+<div><h1>내 운의 흐름을 그래프로 만나 보세요</h1>
+<p class="lede">생년월일을 넣으면 타고난 성향과 시기별 흐름을 보여 드려요.</p></div>
+<form class="birth" method="post" action="https://jinazen.com/report/house/num" accept-charset="utf-8" autocomplete="off" data-birth-form>
+<div class="row"><span class="label" id="birth-label">생년월일</span>
+<div class="seg" role="radiogroup" aria-label="달력"><label><input type="radio" name="calendarType" value="양력" checked>양력</label><label><input type="radio" name="calendarType" value="음력">음력</label></div></div>
+<div class="ymd" role="group" aria-labelledby="birth-label">
+<label>년<select name="birth_year" required autocomplete="bday-year" data-year><option value="" selected disabled hidden>년</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option><option value="1995">1995</option><option value="1994">1994</option><option value="1993">1993</option><option value="1992">1992</option><option value="1991">1991</option><option value="1990">1990</option><option value="1989">1989</option><option value="1988">1988</option><option value="1987">1987</option><option value="1986">1986</option><option value="1985">1985</option><option value="1984">1984</option><option value="1983">1983</option><option value="1982">1982</option><option value="1981">1981</option><option value="1980">1980</option><option value="1979">1979</option><option value="1978">1978</option><option value="1977">1977</option><option value="1976">1976</option><option value="1975">1975</option><option value="1974">1974</option><option value="1973">1973</option><option value="1972">1972</option><option value="1971">1971</option><option value="1970">1970</option><option value="1969">1969</option><option value="1968">1968</option><option value="1967">1967</option><option value="1966">1966</option><option value="1965">1965</option><option value="1964">1964</option><option value="1963">1963</option><option value="1962">1962</option><option value="1961">1961</option><option value="1960">1960</option><option value="1959">1959</option><option value="1958">1958</option><option value="1957">1957</option><option value="1956">1956</option><option value="1955">1955</option><option value="1954">1954</option><option value="1953">1953</option><option value="1952">1952</option><option value="1951">1951</option><option value="1950">1950</option><option value="1949">1949</option><option value="1948">1948</option><option value="1947">1947</option><option value="1946">1946</option><option value="1945">1945</option><option value="1944">1944</option><option value="1943">1943</option><option value="1942">1942</option><option value="1941">1941</option><option value="1940">1940</option><option value="1939">1939</option><option value="1938">1938</option><option value="1937">1937</option><option value="1936">1936</option><option value="1935">1935</option><option value="1934">1934</option><option value="1933">1933</option><option value="1932">1932</option><option value="1931">1931</option><option value="1930">1930</option><option value="1929">1929</option><option value="1928">1928</option><option value="1927">1927</option><option value="1926">1926</option><option value="1925">1925</option><option value="1924">1924</option><option value="1923">1923</option><option value="1922">1922</option><option value="1921">1921</option><option value="1920">1920</option><option value="1919">1919</option><option value="1918">1918</option><option value="1917">1917</option><option value="1916">1916</option><option value="1915">1915</option><option value="1914">1914</option><option value="1913">1913</option><option value="1912">1912</option><option value="1911">1911</option><option value="1910">1910</option><option value="1909">1909</option><option value="1908">1908</option><option value="1907">1907</option><option value="1906">1906</option><option value="1905">1905</option><option value="1904">1904</option><option value="1903">1903</option><option value="1902">1902</option><option value="1901">1901</option><option value="1900">1900</option></select></label>
+<label>월<select name="birth_month" required autocomplete="bday-month"><option value="" selected disabled hidden>월</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+<label>일<select name="birth_day" required autocomplete="bday-day"><option value="" selected disabled hidden>일</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></label>
+</div>
+<label class="check"><input type="checkbox" name="isLeapMonth" value="1">윤달</label>
+<div class="acts">
+<button class="btn ink wide" type="submit">무료로 먼저 보기</button>
+<a class="btn wide" href="#fortune">운세 보기</a>
+</div>
+<p class="fine">상담을 위한 참고 자료입니다.</p>
+</form>
+</div></section>
+<!-- 연도 목록은 화면 파일에 2026 까지 적혀 있다. 해가 바뀌면 이 한 줄이 올해까지 채운다(스크립트가 꺼져도 고를 수는 있다). -->
+<script>(function(){var s=document.querySelector("[data-year]");if(!s)return;var y=new Date().getFullYear(),top=+s.options[1].value;for(var v=top+1;v<=y;v++){var o=document.createElement("option");o.value=o.textContent=String(v);s.insertBefore(o,s.options[1])}})();</script>
 
-<!-- ── 1 첫 화면 — 배너 셋 (SITE-43 · 소유자 확정 2026-09-22) ────────────────────────────
-     🔴 **스크립트 없이도 셋 다 밀어서 보인다** — CSS scroll-snap(`.banner-track`). 스크립트(`assets/banner.js`)는
-        점 셋 · 좌우 화살표(PC) · 자동 넘김만 **얹는다**. 꺼져 있으면 그것들이 안 생길 뿐이다.
-     🔴 **멈춤/재생 단추를 뺐다** (SITE-48 §2 · 소유자 확정 2026-09-24) — `data-pause` · `data-play` 두 속성도 함께 뺐다.
-        자동 넘김은 **계속 돈다**. 멈춤은 손을 대고 있는 동안뿐이다(올림 · 초점 · 누름 · 휠) — 떼면 다시 돈다.
-        ⚠ 접근성 기준(WCAG 2.2.2)에서 멀어진다 · 동작 줄이기 설정 손님은 종전대로 자동 넘김 **없음**. 까닭은 `assets/banner.js` 머리말.
-     🔴 h1 은 ① 에만 하나(「진아젠 JINAZEN」 · SITE-40 판정 그대로). ②③ 제목은 h2.
-     🔴 ① 에는 단추가 없다(소유자 확정). 판매 단추는 ② 개인용(/report/) · ③ 전문가용(Play) 으로 옮겼다.
-     글자 출처: ② 한 줄 = 🟢 소유자 문안(SITE-44 · 2026-09-22 — 줄바꿈은 <br> 로 옮기지 않았다) ·
-               ③ 한 줄 = #app 부제 둘째 줄 · 단추 = 소유자 확정 문안.
-     그림: ① 지금 사진(CSS 배경 · preload) · ② {{그림 대기}} — 우선 밤하늘·북극성(philo_bg.svg · CSS 배경 · SITE-45) · 소유자 사진이 오면 바꾼다 · ③ 대운 그래프(site_01) · ②③ lazy. -->
-<section class="banners" aria-roledescription="carousel" aria-label="진아젠 소개 배너" data-prev="이전 배너" data-next="다음 배너" data-dot="{n}번째 배너">
-<div class="banner-track" tabindex="0">
-<div class="banner philo" id="banner-1" role="group" aria-roledescription="slide" aria-label="1 / 3"><div class="wrap">
-<img class="mark" src="assets/img/northstar.svg" alt="" width="200" height="200">
-<p class="line1">명상이 예술이 되는 순간</p>
-<!-- 🔴 SITE-40 §1 — 페이지의 h1 은 이것 하나다(브랜드 「진아젠 JINAZEN」). 글자·모양은 그대로이고 태그만 p → h1.
-     「진아젠 운세그래프」(앱 이름)는 #app 의 h2 로 내려갔다 — <title> · JSON-LD 는 그대로 앱 이름을 말한다. -->
-<h1 class="line2">진아젠 <small>JINAZEN</small></h1>
-<!-- 🔴 **배너 ① 에 단추를 더했다** (SITE-52 §1 · 소유자 확정 2026-09-25) —
-     ⚠ 이 배너에는 단추가 **없었다**(SITE-40 판정). 공간이 맨 앞으로 오면서 **첫 화면에서 바로 가는 길**이 필요해졌다.
-     🔴 새 CSS 0 — `.philo .acts` 는 SITE-38 때 쓰던 규칙이 그대로 남아 있다.
-     🔴 채운 단추다 — 사진 위 흰 테두리 단추는 폰에서 대비가 1.6:1 까지 떨어졌다(SITE-38 실측). -->
-<p class="acts"><a class="cta fill" href="#space">속초 공간 보기</a></p>
-</div></div>
-<!-- 🔴 **배너 ② 에 가격과 「구매하기」** (SITE-57 §1 · 소유자 확정 2026-09-25)
-     까닭: 홈페이지에 개인용 가격과 구매하기가 없었다 — 손님이 「개인용은 살 수 있구나 · 사고 싶다」를 느끼게.
-     🔴 문안은 소유자 글자 그대로다 — 제목(그대로) · 가격 자리 · 「부가세 포함」 · 두 줄 · 단추 둘.
-        ~~생년월일 하나로 사주명반·자미두수·타로운명수를 보고, 나만의 운세그래프로 삶의 흐름을 읽어 보세요.~~ (SITE-44 소유자 문안)
-        ~~[시작하기] → /report/~~ → 🔴 **[구매하기] → /report/new** (정보 입력 화면 · 2026-09-25 라이브 200)
-     🔴 **가격은 창구에서 읽는다** — 가격 칸은 **빈 칸**, 단추는 **「구매하기」**가 HTML 의 글자다.
-        읽으면 `data-price-tpl` 틀대로 「9,900원」 · 「9,900원 구매하기」가 된다(assets/price.js).
-        「부가세 포함」은 가격이 채워졌을 때만 보인다(자리는 남는다 — 줄이 안 흔들린다).
-     🔴🔴 취소선 · 할인율 · 「원래 ○원」 없음 — 정가(`list_price`)는 화면에 안 나간다. 할인 중이면 딱지만 선다.
-     ⚠ 단추 모양은 홈페이지 기존 틀(`.cta` · 배너 단추) 그대로다 — 판매 흐름의 크기 규칙을 가져오지 않았다.
-        더한 것은 **최소 폭** 하나(`.cta.buy`) — 「구매하기」 → 「9,900원 구매하기」로 바뀌어도 단추가 안 커진다. -->
-<div class="banner pad feature night" id="banner-2" role="group" aria-roledescription="slide" aria-label="2 / 3"><div class="wrap">
-<div class="text"><h2>개인용 <b>운세그래프</b></h2>
-<!-- 🔴 **가격 줄도 못 읽으면 통째로 숨긴다** (SITE-59 §1 · 소유자 확정 2026-09-26) — 개인용 섹션 가격 문장(SITE-58)과 **같은 표시 · 같은 규칙**이다.
-     ~~SITE-57 — 못 읽으면 가격 칸만 빈 칸(줄은 남음)~~ → 503 · 2초 초과 · 모양 다름 · 스크립트 꺼짐이면 줄이 없고 「구매하기」만 보인다.
-     🔴 판정 — 줄이 나타나도 **배너 높이는 그대로**다: 배너 셋은 한 줄(track)에 서고 그 높이는 가장 큰 배너(③ 그림)가 정한다.
-        ② 는 그 안에서 가운데 맞춤이라 글자 묶음만 반 줄씩 움직이고, 아래 섹션은 밀리지 않는다(실측 · TASK 기록). -->
-<p class="price-line" data-price-when><span class="price-badge" data-price-badge hidden></span><span class="price-now" data-price-tpl="{p}원"></span> <small class="price-vat" data-price-when>부가세 포함</small></p>
-<p>전문가가 쓰는 운세 도구를 한 사람 몫으로.</p>
+<!-- ══ 세 단계 — 구성안 4 글자 그대로 ══ -->
+<section class="sec alt" aria-label="세 단계"><div class="wrap">
+<ol class="steps">
+<li><span class="n">1</span><div><b>생년월일 넣기</b><span class="d">1분이면 됩니다.</span></div></li>
+<li><span class="n">2</span><div><b>그래프로 흐름 보기</b><span class="d">좋은 때와 쉬어 갈 때를 한눈에 봅니다.</span></div></li>
+<li><span class="n">3</span><div><b>이어 가기</b><span class="d">상담, 어울리는 차, 배움으로 이어집니다.</span></div></li>
+</ol>
+</div></section>
+
+<!-- ══ 운세 보기 ══
+     🔴 카드는 **운영에서 로그인 없이 입력 화면이 실제로 열리는 것만**(2026-12-06 확인): 운명수(/report/house) · 1년 운세(/report/year) · 운세그래프(/report/new).
+        동전점 · 묶음은 여는 주소가 없어 카드를 만들지 않았다.
+     🔴 이름 · 설명은 구성안과 지금 화면의 글이다(새로 짓지 않음). 금액은 화면 파일에 적지 않는다.
+     🔴 값은 창구가 있는 운세그래프만 assets/price.js 가 열릴 때 읽어 얹는다(/report/api/price). 못 읽으면 값 자리만 빈다. 1년 운세는 읽을 창구가 없어 값 없이 낸다. -->
+<section class="sec" id="fortune"><div class="wrap">
+<h2>운세 보기</h2>
+<p class="sub">궁금한 것부터 골라 보세요.</p>
+<div class="cards">
+<article class="card" data-product="num">
+<h3>운명수 <span class="tag">무료</span></h3>
+<p>생년월일로 나의 숫자</p>
+<div class="acts"><a class="btn burri wide" href="https://jinazen.com/report/house">나의 숫자 보기</a></div>
+</article>
+<article class="card" data-product="year">
+<h3>1년 운세</h3>
+<p>생년월일과 보고 싶은 해를 고르면, 매장 1년 운세 종이와 같은 내용으로 그 해의 흐름과 열두 달을 보여 드려요.</p>
+<div class="acts"><a class="btn burri wide" href="https://jinazen.com/report/year">보러 가기</a></div>
+</article>
+<article class="card" data-product="graph">
+<h3>운세그래프</h3>
 <p>생년월일 하나로 사주명반·자미두수·타로운명수와 나의 운세그래프를 봅니다.</p>
-<p class="acts">
-<a class="cta fill buy" href="https://jinazen.com/report/new" data-price-tpl="{p}원 구매하기">구매하기</a>
-<a class="cta" href="https://jinazen.com/report/sample">예시 화면 보기</a>
-</p></div>
-</div></div>
-<div class="banner pad feature flip" id="banner-3" role="group" aria-roledescription="slide" aria-label="3 / 3"><div class="wrap">
-<div class="text"><h2>전문가용 <b>운세그래프</b></h2>
-<p>전문가를 위한 운세상담 솔루션</p>
-<!-- 🔴 **전문가용 출시 기념가** (SITE-57 §2 · 소유자 확정 2026-09-25 — 출시 기념가 99,000원 · 정상가 199,000원)
-     🔴🔴 취소선 · 할인율 · 「→」 · 「원래 ○원」 없음 — 정상가는 **앞으로의 가격**으로만 한 줄 적는다(종전거래가격 규정 · WEB-65 §1 조사).
-     🔴 **글자로 둔다** — Play 인앱 결제라 가격 창구(/report/api/price)와 무관하다.
-        ⚠ **Play 인앱 가격이 바뀌면 이 두 줄도 바꾼다** — 배너 ③ · #app · 개인용 섹션 「전문가용 앱(99,000원)」 세 곳이다.
-     🔴 Play 단추 글자 · 「다운로드는 무료…」 줄은 그대로다. -->
-<p class="launch">출시 기념가 99,000원 · 기간 한정</p>
-<p class="launch-note">출시 기념 기간이 끝나면 정상가 199,000원으로 판매합니다.</p>
-<p class="acts"><a class="cta fill" href="https://play.google.com/store/apps/details?id=com.jinazen.fortunegraph">Google Play 에서 받기</a></p></div>
-<div class="hero-device graph"><picture><source srcset="assets/img/site_01_hero_graph.webp" type="image/webp"><img class="shot" src="assets/img/site_01_hero_graph.png" alt="진아젠 운세그래프 대운 그래프 — 1세부터 91세까지 열 개 대운의 점수를 잇는 곡선, 현재 대운 41세 丁卯 94점이 표시돼 있다" width="1440" height="1962" loading="lazy" decoding="async"></picture></div>
-</div></div>
+<p class="price" data-price-when><span class="tag badge" data-price-badge hidden></span><span data-price-tpl="{p}원"></span><small>부가세 포함</small></p>
+<div class="acts"><a class="btn burri wide" href="https://jinazen.com/report/new" data-price-tpl="{p}원 구매하기">구매하기</a>
+<a class="btn wide" href="https://jinazen.com/report/sample">예시 화면 보기</a></div>
+</article>
 </div>
-</section>
-
-<!-- ── 2 철학 (SITE-40 · 소유자 확정 2026-09-22) — 🔴 새로 쓴 섹션이 아니다. 지시서 §2 의 제목·세 문단은
-     이 띠에 **이미 글자 그대로** 있었다(2026-09-16 소유자 원문). 자리만 옮기고 id 를 달았다. -->
-<section class="pad usp" id="philosophy"><div class="wrap">
-<!-- h2 출처: Play 스토어 앱 설명의 h2 7 「소우주로서의 인간, 음양오행으로 풀어낸 삶의 지도」 그대로 (소유자 확정 2026-09-16) — 새 문장이 아니다. 줄바꿈·강조만 이 띠의 모양을 따랐다 -->
-<h2>소우주로서의 인간,<br><b>음양오행으로 풀어낸 삶의 지도</b></h2>
-<!-- 본문 출처: 소유자 원문 (2026-09-16 · docs/tasks/TASK-SITE-COPY-1.md) — 줄바꿈·문장부호까지 그대로. 한 글자도 바꾸지 않는다 -->
-<p>현대인은 일상의 걱정으로 바로 명상에 들기 어렵습니다.<br>운세를 보는 목적은 인생의 흥망성쇠를 일기예보처럼 받아들여<br>집착과 비교를 버리고 자연의 흐름을 깨닫는 데 있습니다.</p>
-<p>인간은 음양오행의 원리가 담긴 작은 우주이며,<br>진아젠(JINAZEN)은 이 우주의 설계도를 분석해<br>삶의 조화와 균형을 돕습니다.</p>
-<p>삶의 흐름을 먼저 이해하면, 마음은 차분해집니다.<br>나만의 시간을 찾고, 명상을 통해 참된 나를 발견할 때,<br>우리의 삶은 하나의 아름다운 예술로 재창조됩니다.</p>
+<p class="note">매장에서 받은 종이의 QR로 다시 볼 수 있어요.</p>
 </div></section>
 
-<!-- 🔴 **차례를 바꿨다 — 공간을 앞으로** (SITE-52 §1 · 소유자 확정 2026-09-25)
-     🔴 까닭: **진아젠은 「명상에서 예술로」라는 철학 기반의 공간 서비스다.** 운세를 너무 강조했다 —
-        운세그래프는 그 길의 **첫 걸음**(나를 읽는 도구)이지 목적지가 아니다.
-     차례: 배너 → 철학 → **속초 공간** → 네 걸음 → 개인용 → 전문가용 → 김진아 → 차 → 매장 도입 → 회사·문의
-     ⚠ 섹션을 **옮기기만 했다** — 글자·틀·그림은 한 자도 안 건드렸다. -->
-<!-- ── 5 공간 (SITE-41 · 소유자 정정 2026-09-22) — 「스스로 자신을 찾는 곳」이다. 누가 읽어 주는 곳이 아니다.
-     🔴 SITE-40 이 넣은 둘째 문장(사람이 흐름을 함께 읽는다는 문장)을 뺐다. 이 구역에는 그 낱말을 세 언어 어디에도 두지 않는다.
-     🔴 주소 · 시간 · 개시일 없음 — 「곧 문을 엽니다」 한 줄만. 「영랑해변」은 소유자 문안 안의 글자다.
-     🔴 「키오스크」 — 2026-09-16 에 사이트에서 뺐던 낱말이다. 이번에는 **소유자 문안에 있어서 쓴다**(SITE-41 §1 판정).
-        그래서 그림 alt 도 그때(b57940c^) 글자 그대로 되돌렸다. 홈페이지에는 이 낱말을 막는 자동 검사가 없다(등록할 예외 없음).
-     틀: 본문 = `.store` 띠 · `.stands` 거치대(옛 매장 섹션) · 카드 = #path 와 같은 `.teas` · `.path` · `.tea`.
-     ⚠ 두 그림은 매장 사진이 아니라 매장 화면 캡처(v0.8.1 판)다. -->
-<!-- 🔴 **체험 카드 넷을 제목 바로 아래로 올렸다** (SITE-50 §2 · 소유자 지적 2026-09-25)
-     까닭: 카드 넷이 긴 글과 그림 **아래**에 있어, 손님이 여기서 무엇을 하는지 끝까지 내려야 보였다.
-     🔴 차례: 제목 · 부제 → 체험 카드 넷 → 글 문단 → 그림 두 장 → 주소 · 개시일
-     🔴 카드 글자 · 순서 · 「이스트프렌즈에서 보기 ↗」 링크는 **한 글자도 안 바꿨다** — 자리만 옮겼다.
-        제목 · 부제 · 글 · 주소 · 개시일 글자도 그대로다(태그 자리만 바뀌었다).
-     🔴 틀 — **새 CSS 0**: 제목 · 부제 · 카드를 종전 카드 띠(밝은 `.teas .path .space-cards`)에 올리고
-        공간의 닻 이름(space)을 그리로 옮겼다 — 메뉴 · 배너 ① 단추 · LocalBusiness 주소가 이제 제목에 닿는다.
-        글 · 그림 · 주소는 그 뒤 짙은 띠(`.store .space`)에 그대로 둔다.
-        주소 · 개시일은 그림 **아래**(오른쪽 열 `.store-right`) — 폰에서 한 줄로 접혀도 「글 → 그림 → 주소」 차례다.
-     ⚠ 제목 모양이 바뀐다 — 짙은 띠의 금색 강조 → 밝은 띠의 굵은 검정(다른 카드 띠 제목과 같은 모양). {{소유자 확인}}
-     ⚠ 짙은 띠 **안에** 카드를 두는 안은 고르지 않았다 — 새 격자 규칙과 흰 카드 글자색 규칙이 필요하다
-        (SITE-41 §1 이 카드를 밝은 띠에 둔 것과 같은 까닭). -->
-<!-- 🔴 **공간 제목 모양을 되돌렸다 — 짙은 띠 · 금색 강조** (SITE-54 §1 · 소유자 확정 2026-09-25 · SITE-50 확인 ②)
-     ~~SITE-50 §2 — 제목 · 부제를 밝은 카드 띠에 올렸다(굵은 검정)~~ — 소유자가 원래 모양을 골랐다.
-     🔴 제목 마크업은 SITE-50 이전 판(3107ffa)과 **같다** — 짙은 띠(`.store .space`)의 왼쪽 칸 · h2 금색 강조 · 굵은 부제.
-     🔴 **카드가 제목 바로 아래인 차례는 그대로다**(SITE-50 §2) — 짙은 제목 띠 → 밝은 카드 띠 → 짙은 글 · 그림 띠.
-     ⚠ **카드를 짙은 띠 안에 넣지 않았다** — 실측: 카드 번호 · 이름이 **1.00:1**(흰 카드 위 흰 글자).
-        `.tea` 는 흰 바탕인데 `.tea .name` · `.tea .hanja` 는 글자색이 없어 `.store{color:#fff}` 를 물려받는다.
-        새 CSS 없이는 읽히지 않으므로 지시서의 대안(제목 띠만 짙게)을 골랐다.
-     🔴 새 CSS 0 — 전부 기존 규칙이다. 공간의 닻 이름(space)은 제목 띠에 있다(메뉴 · 배너 ① 단추 · LocalBusiness). -->
-<!-- 🔴 **체험 카드 넷을 「속초, 진아젠의 공간」 섹션 위로 · 공간 띠는 SITE-50 이전 모양 그대로** (SITE-56 · 소유자 정정 2026-09-25)
-     ~~SITE-50 §2 · SITE-54 §1 — 짙은 제목 띠 → 밝은 카드 띠 → 짙은 글 띠(공간을 셋으로 나눔)~~ — 소유자 뜻을 잘못 옮긴 것이었다.
-     소유자는 카드 넷이 공간 **섹션 위**에 오기를 원했다. 셋으로 나누니 제목 띠에 제목 두 줄뿐이라 휑했다.
-     🔴 차례: 밝은 카드 띠(체험 넷) → 짙은 공간 띠 하나(제목 · 부제 · 글 네 문단 · 주소 · 개시일 | 그림 두 장)
-     🔴 공간 띠 마크업은 3107ffa^ 판 그대로다 — 주소 · 개시일 글자는 SITE-53 판이고 지금 글자와 같다(대조함).
-        카드 글자 · 순서 · 「이스트프렌즈에서 보기 ↗」 링크는 한 글자도 안 바꿨다 — 띠 자리만 옮겼다.
-     🔴 닻 이름(space)은 **카드 띠**에 둔다 — 메뉴 「공간」 · 배너 ① 단추 · LocalBusiness url 이 손님이 먼저 보는 카드에 닿는다.
-        공간 띠에 두면 메뉴가 카드를 건너뛰고 제목부터 보여, 카드를 위로 올린 뜻이 메뉴에서만 거꾸로 된다.
-     ⚠ 카드 띠 안 주석의 「바로 뒤 밝은 띠에 둔다」는 SITE-41 때 차례다 — 이제는 공간 띠 **바로 앞**이다.
-     🔴 새 CSS 0 — 전부 기존 규칙이다. -->
-<section class="pad alt teas path space-cards" id="space"><div class="wrap">
-<!-- 공간 체험 카드 넷 (SITE-41 §1) — #path 와 같은 틀. 짙은 띠(.store)의 두 칸 격자에 넣으면 새 격자 규칙이 필요해 바로 뒤 밝은 띠에 둔다.
-     🔴 ② 의 링크는 이스트프렌즈(다른 사업자 누리집) — 새 창 · rel="noopener noreferrer" (SITE-41 §2 판정). -->
-<div class="grid">
-<div class="tea"><div class="hanja">①</div><div class="name">운세그래프 출력</div><div class="desc">키오스크에 생년월일을 넣으면 나의 흐름이 종이로 나옵니다</div></div>
-<div class="tea"><div class="hanja">②</div><div class="name">개운 굿즈와 한방차</div><div class="desc">개운법에 따라 나에게 맞는 것을 고릅니다</div><div class="role"><a href="https://eastfriends.net/" target="_blank" rel="noopener noreferrer">이스트프렌즈에서 보기 ↗</a></div></div>
-<div class="tea"><div class="hanja">③</div><div class="name">황금부리</div><div class="desc">만지며 소원을 빕니다</div></div>
-<div class="tea"><div class="hanja">④</div><div class="name">명상 공간</div><div class="desc">흐름을 이해한 뒤, 마음을 고요히 합니다</div></div>
+<!-- ══ 상담 · 쇼핑 · 배우기 · 진아젠 이야기 — 2b 에서 채운다. 2a 는 구역 이름과 「준비 중」 한 줄만 ══
+     옛 화면의 공간 · 김진아 소개 · 차 · 철학 글은 2b 범위라 이 화면에서 뺐다(구성안 6 의 차 문구 · 「동우차」 · 사진 포함). -->
+<section class="sec alt" aria-label="준비 중인 구역"><div class="wrap">
+<div class="soon">
+<section id="consult"><h2>상담</h2><p>준비 중</p></section>
+<section id="shop"><h2>쇼핑</h2><p>준비 중</p></section>
+<section id="learn"><h2>배우기</h2><p>준비 중</p></section>
+<section id="story"><span id="space"></span><h2>진아젠 이야기</h2><p>준비 중</p></section>
 </div>
 </div></section>
-
-<section class="pad store space"><div class="wrap">
-<div><h2>속초, <b>진아젠의 공간</b></h2>
-<p><b>진아젠의 철학을 몸으로 체험하는 곳</b></p>
-<p>동해의 떠오르는 태양, 설악산, 영랑호수. 속초 영랑해변의 자연 기운 속에 진아젠의 공간이 있습니다.</p>
-<p>이곳에서는 아무도 당신의 운명을 대신 읽어 주지 않습니다. 키오스크에 생년월일을 넣으면 운세그래프가 종이로 나오고, 그 흐름을 스스로 읽습니다.</p>
-<p>개운법에 따라 나에게 맞는 굿즈와 한방차를 고르고, 황금부리를 만지며 소원을 빌고, 명상 공간에서 마음을 고요히 합니다.</p>
-<p>명상에서 예술을 찾는 곳. 스스로 자신을 찾는 공간입니다.</p>
-<!-- 🔴 **주소와 개시일** (SITE-52 §3 · 소유자 확정 2026-09-25)
-     🔴 주소는 **소유자 글자 그대로**다: 「강원특별자치도 속초시 영랑해안6길 11」
-     🔴 **좌표를 지어내지 않았다** — 지도는 **주소를 그대로 검색어로** 넘긴다
-        (`map.naver.com/p/search/` + URL 인코딩). 위경도를 적으면 확인할 길 없는 값이 하나 는다.
-     🔴 **새 창**이다(`target="_blank"` · `rel="noopener noreferrer"`) — 다른 회사 지도다.
-     🔴 **글자를 새로 짓지 않았다** — 링크 글자가 곧 주소이고, 새 창 표시 「↗」는 이 사이트가 이미 쓰는 기호다.
-     ⚠ **en·ja·zh 에도 한국어 주소를 그대로 둔다.** 영문 주소를 **확인하지 못했다** —
-        `juso.go.kr` 시험 열쇠(`TESTJUSOGOKR`)가 **검색어와 무관하게 같은 표본**(서울 강남대로12길)을
-        돌려준다(없는 주소를 넣어도 같은 값 · 실측). 🔴 그대로 썼으면 **서울 주소가 나갈 뻔했다.**
-        영문 주소는 {{소유자 확인}} 또는 정식 열쇠로 다시 조회한다.
-     ⚠ **여는 시간 줄은 그리지 않는다** — 값이 없다. 자리표시 글자를 손님에게 내보내지 않는다.
-        값이 서면 이 자리에 `<p>여는 시간 {{소유자 확인}}</p>` 한 줄을 넣는다. -->
-<!-- 🔴 **행정명을 공식명으로 고쳤다** (SITE-53 §1 · 소유자 확정 2026-09-25)
-     ~~강원도~~ → **강원특별자치도** — 2023-06-11 강원특별자치도가 출범했다. 공식 행정명이다.
-     🔴 **세 자리를 함께 고쳤다** — 화면 글자 · 지도 검색어(URL 인코딩) · JSON-LD `addressRegion`.
-        한 곳만 고치면 손님이 읽는 주소와 검색엔진이 읽는 주소가 갈린다.
-     ⚠ **영문 주소는 아직 넣지 않는다** — {{소유자 확인}}. SITE-52 에서 juso.go.kr 시험 열쇠가
-        검색어와 무관하게 같은 표본을 돌려주는 것을 실측했다(서울 주소가 나갈 뻔했다). -->
-<p class="addr"><a href="https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%86%8D%EC%B4%88%EC%8B%9C%20%EC%98%81%EB%9E%91%ED%95%B4%EC%95%886%EA%B8%B8%2011" target="_blank" rel="noopener noreferrer">강원특별자치도 속초시 영랑해안6길 11 ↗</a></p>
-<p>2026년 10월 초 문을 엽니다</p></div>
-<!-- ~~방문 정보 자리 (SITE-52 §4) — 주소·여는 시간·문의 세 줄을 주석으로만 두었다~~
-     🔴 **주소는 값이 서서 위에 그렸다**(SITE-52 §3). 남은 것은 **여는 시간**뿐이고 그것은 아직 값이 없다.
-     ⚠ 매장 주소는 푸터 사업자정보(본점 주소)와 **다른 값**이다 — 푸터 여덟 항목은 이번에도 무변경. -->
-<div class="store-right"><div class="stands">
-<figure class="stand"><div class="stand-screen"><picture><source srcset="assets/img/site_05_kiosk_idle.webp" type="image/webp"><img src="assets/img/site_05_kiosk_idle.png" alt="키오스크 대기화면 — 「명상아티스트 김진아의 진아젠 운세그래프」와 「터치해서 시작하세요」가 4개 언어로 안내된다" width="1600" height="2394" loading="lazy" decoding="async"></picture></div><div class="stand-neck"></div><div class="stand-base"></div></figure>
-<figure class="stand"><div class="stand-screen"><picture><source srcset="assets/img/site_06_kiosk_elements.webp" type="image/webp"><img src="assets/img/site_06_kiosk_elements.png" alt="키오스크 오행 밸런스 결과 — 용신 火와 목·화·토·금·수 분포, 오행 밸런스 해석과 개운법" width="1600" height="2394" loading="lazy" decoding="async"></picture></div><div class="stand-neck"></div><div class="stand-base"></div></figure>
-</div></div>
-</div></section>
-
-<!-- ── 3 흐름 넷 (SITE-40 §2 · 소유자 문안 2026-09-22) — 틀은 일월성신 차 카드(.teas .grid · .tea)를 그대로 쓴다.
-     🔴 더한 규칙은 칸 수 하나(.path .grid — style.css 끝 SITE-40). 단계 이름은 빈 채로 있던 `.tea .role` 자리다.
-     ⚠ 섹션 제목이 없다 — 지시서에 제목 문안이 없다({{문안 대기}}). -->
-<!-- 🔴 **네 걸음 설명 줄을 걷었다** (SITE-52 §5 ① · 2026-09-25) — 바로 위 철학 띠와 **같은 문장**이었다.
-     손님이 같은 말을 두 번 읽는다. 🔴 **철학 본문은 한 글자도 안 건드렸다** — 되풀이되는 쪽만 걷는다.
-     ⚠ zh 철학 띠는 **결과지 정본**이라 더더욱 못 건드린다(SITE-51). 그래서 네 언어 모두 **네 걸음 쪽만** 걷었다.
-     걷은 문장(ko 원문):
-       ~~① 인간은 음양오행의 원리가 담긴 작은 우주입니다. 사주는 그 설계도입니다.~~
-       ~~② 인생의 흥망성쇠를 일기예보처럼 받아들이면, 집착과 비교가 놓입니다.~~
-       ~~③ 삶의 흐름을 먼저 이해하면, 마음은 차분해집니다.~~   ← 철학 셋째 문단과 **글자까지 같았다**
-       ~~④ 명상으로 참된 나를 발견할 때, 삶은 하나의 예술로 재창조됩니다.~~
-     🔴 이름(`.name`)과 단계 이름(`.role`)은 그대로 둔다 — 그 둘은 되풀이가 아니다. -->
-<section class="pad teas path" id="path"><div class="wrap">
-<div class="grid">
-<div class="tea"><div class="hanja">①</div><div class="name">나를 읽다</div><div class="role">사주</div></div>
-<div class="tea"><div class="hanja">②</div><div class="name">흐름을 보다</div><div class="role">운세그래프</div></div>
-<div class="tea"><div class="hanja">③</div><div class="name">마음을 고요히</div><div class="role">명상</div></div>
-<div class="tea"><div class="hanja">④</div><div class="name">참된 나, 진아</div><div class="role">예술</div></div>
-</div>
-</div></section>
-
-<!-- ── 개인용 운세그래프 (웹) — 🔴 **다시 썼다** (SITE-52 §1 · 소유자 확정 2026-09-25) ──────
-     🔴 **까닭 — 표시와 상품이 달랐다.** 이 자리가 설명하던 「리포트」는 **WEB-68 이 웹에서 껐다.**
-        손님은 없는 것을 읽고 있었다. 걷은 두 문단을 아래에 취소선으로 남긴다:
-        ~~서비스는 이용자가 입력한 생년월일·시각·성별을 바탕으로 사주명반·자미두수·타로운명수를 화면으로
-          제공하고, 매장 결과지와 같은 내용의 리포트를 제공하는 디지털 콘텐츠입니다.~~
-        ~~한 번 결제하면 해당 리포트를 계정에서 계속 열람할 수 있습니다. 구독이 아닙니다. /
-          가격은 결제 화면에서 확인해 주세요.~~
-     🔴 **새 문장을 짓지 않았다** — 한 줄은 **배너 ② 의 문장 그대로**이고, 카드 이름 셋도 그 문장 안의 낱말이다.
-        잔글씨는 기존 문장에서 **「리포트」만 뺀 것**이다(소유자 문안).
-     ⚠ **카드 설명 문장은 넣지 않았다 — {{소유자 확인}}.** 이름만 둔다. 지어내지 않는다.
-     ⚠ **「가격은 결제 화면에서 확인해 주세요」가 함께 걷혔다** — 소유자 문안이 그 줄을 갖고 있지 않다.
-        🔴 되살릴지는 {{소유자 확인}}. 값은 `/report/` 결제 화면에 있다.
-     🔴 **「리포트」·「결과지」 낱말이 이 섹션에 0건이다** (네 언어 각 낱말 · 시험으로 잠근다).
-     🔴 **단추는 「예시 화면 보기」 하나다** — 「시작하기」는 배너 ② 에 있다.
-     그림: 🔴 **라이브 예시 화면(`/report/sample/*`)을 찍어 넣었다** (2026-09-25 · 1000×1000).
-        🔴 셋 다 「예시입니다 · 실제 인물이 아닙니다」 띠와 **「샘플 고객」 표시가 보인다** — 실제 손님 **0**.
-        ⚠ `jinazen-web` 저장소는 건드리지 않았다. 공개 주소를 브라우저로 본 것뿐이다.
-     ⚠ `alt` 는 **화면에 그려진 글자**로 적었다(예시 띠 · 표 이름). 새 문장을 짓지 않으려는 것이다. -->
-<!-- 🔴 **가격 · 「구매하기」를 카드 셋 위에** (SITE-57 §1 · 소유자 확정 2026-09-25)
-     🔴 판정 — **카드 위**다. 손님이 값과 사는 길을 먼저 보고, 카드(예시 화면 셋)는 「무엇을 사는가」를 보여 준다.
-        카드 아래에 두면 1280 에서도 그림 셋을 지나야 단추가 나온다. 「예시 화면 보기」는 카드 **아래** 그대로 —
-        예시 그림을 본 손님이 누르는 자리다.
-     🔴 두 가격을 **나란히** — 「전문가용 앱(99,000원)」 곁에 「9,900원」. 비율 · 할인율 표현은 없다(소유자 지시).
-        ⚠ 「99,000원」은 **글자로** 둔다 — Play 결제라 창구와 무관하다. Play 인앱 가격이 바뀌면 이 글자도 바꾼다
-        (#app · 배너 ③ 의 「출시 기념가」와 같은 값).
-        🔴 「9,900원」은 **창구에서** 채운다 — 못 읽으면 그 자리가 빈 칸이다(숫자를 박지 않는다).
-     🔴 설명 한 줄은 **배너 ② 의 둘째 줄 그대로** 바꿨다 — 이 섹션은 SITE-52 때부터 배너 ② 와 같은 문장을 쓴다.
-        ~~생년월일 하나로 사주명반·자미두수·타로운명수를 보고, 나만의 운세그래프로 삶의 흐름을 읽어 보세요.~~
-     🔴 잔글씨는 소유자 새 문안이고 **카드 아래에서 위로 옮겼다**:
-        ~~한 번 결제하면 계속 다시 볼 수 있습니다. 구독이 아닙니다.~~ → 「한 번 결제하면 계속 다시 봅니다. 구독이 아닙니다.」
-     ⚠ 위 SITE-52 주석의 「단추는 「예시 화면 보기」 하나다 — 「시작하기」는 배너 ② 에 있다」는 **그때 차례다** —
-        이제 이 섹션에 「구매하기」가 있고 배너 ② 의 「시작하기」는 「구매하기」가 됐다. 지우지 않는다(함정 26). -->
-<section class="pad alt report teas" id="report"><div class="wrap">
-<h2>개인용 <b>운세그래프</b></h2>
-<p>생년월일 하나로 사주명반·자미두수·타로운명수와 나의 운세그래프를 봅니다.</p>
-<!-- 🔴 **창구를 못 읽으면 이 문장을 통째로 숨긴다** (SITE-58 §1 · 소유자 확정 2026-09-25)
-     ~~SITE-57 — 못 읽으면 문장 안 가격 자리만 빈 칸~~ → 「…내 것 하나만 ␣␣␣에.」가 손님에게 보였다.
-     🔴 기본 숨김(`data-price-when` · CSS `display:none`) → 가격이 채워지면 보인다. 스크립트가 꺼져도 숨는다.
-     🔴 판정 — 나타날 때 아래가 한 줄 밀린다. **자리를 잡아 두지 않았다**: 잡아 두면 못 읽을 때 빈 줄이 남는다(빈 칸을 보이지 않는다는 확정과 어긋난다).
-        이 섹션은 첫 화면 밖이고, 손님이 이미 아래를 보고 있으면 브라우저 스크롤 고정이 보던 자리를 지킨다(실측 · TASK 기록). -->
-<p class="price-say wide" data-price-when><span class="price-badge" data-price-badge hidden></span>전문가용 앱(99,000원)이 다루는 사주명반·자미두수·타로운명수를, 내 것 하나만 <span class="price-tail"><span class="price-in" data-price-tpl="{p}원"></span>에.</span></p>
-<p class="fine">한 번 결제하면 계속 다시 봅니다. 구독이 아닙니다.</p>
-<p class="acts"><a class="cta fill buy" href="https://jinazen.com/report/new" data-price-tpl="{p}원 구매하기">구매하기</a></p>
-<div class="grid">
-<div class="tea"><div class="name">사주명반</div><div class="img"><picture><source srcset="assets/img/site_07_sample_saju.webp" type="image/webp"><img src="assets/img/site_07_sample_saju.png" alt="예시 화면 — 사주 명반. 맨 위에 「예시입니다 · 실제 인물이 아닙니다」 띠와 「샘플 고객」 표시가 있고, 사주 원국표와 오행 · 용신 요약이 보인다" width="1000" height="1000" loading="lazy" decoding="async"></picture></div></div>
-<div class="tea"><div class="name">자미두수</div><div class="img"><picture><source srcset="assets/img/site_08_sample_ziwei.webp" type="image/webp"><img src="assets/img/site_08_sample_ziwei.png" alt="예시 화면 — 자미두수. 맨 위에 「예시입니다 · 실제 인물이 아닙니다」 띠와 「샘플 고객」 표시가 있고, 12궁 명반이 보인다" width="1000" height="1000" loading="lazy" decoding="async"></picture></div></div>
-<div class="tea"><div class="name">타로운명수</div><div class="img"><picture><source srcset="assets/img/site_09_sample_tarot.webp" type="image/webp"><img src="assets/img/site_09_sample_tarot.png" alt="예시 화면 — 타로운명수. 맨 위에 「예시입니다 · 실제 인물이 아닙니다」 띠와 「샘플 고객」 표시가 있고, 세 장의 카드가 보인다" width="1000" height="1000" loading="lazy" decoding="async"></picture></div></div>
-</div>
-<p class="acts"><a class="cta" href="https://jinazen.com/report/sample">예시 화면 보기</a></p>
-</div></section>
-
-<!-- ── 6 전문가 앱 (SITE-40) — 옛 히어로(#fortune)를 **글자 그대로** 내렸다. h1 → h2 만 바뀌었다(모양은 `.hero h2`).
-     🔴 web_report `test_app_cta` 가 이 자리 글자(앱 이름 · eyebrow · 가격 안내 · Play 라벨)를 홈과 대조한다. -->
-<!-- 🔴 **그림을 갈랐다** (SITE-52 §5 ② · 2026-09-25) — 배너 ③ 과 **같은 대운 그래프**(site_01)였다.
-     한 쪽에서 같은 그림을 두 번 보여 주면 둘째는 아무 말도 하지 않는다.
-     🔴 **새 그림을 만들지 않았다** — `site_04_report_v2_p1` 은 저장소에 있으나 **아무 데서도 안 쓰던** 그림이다.
-     🔴 **손님 정보 0** — 「샘플 고객」 표시가 있는 예시 결과지다.
-     ⚠ 그 그림에는 「엔진 v1.11.0 · 생성일 2026-08-28」이 작게 찍혀 있다(지금 엔진은 더 높다).
-        520px 로 줄면 읽히지 않으나 **판이 오래됐다는 사실은 남는다** — 다시 찍을지는 {{소유자 확인}}. -->
-<!-- 🔴 **결과지 그림을 자른 판으로 바꿨다** (SITE-53 §5 · 소유자 확정 2026-09-25)
-     까닭: 원본 바닥에 **「엔진 v1.11.0 · 생성일 2026-08-28」**이 찍혀 있었다 — 지금 엔진은 더 높다.
-     작아서 안 읽히지만 **판이 오래됐다는 사실은 남는다.**
-     🔴 **원본은 지우지 않았다**(`site_04_report_v2_p1.png/.webp`) — 자른 판을 **새 파일**로 뒀다.
-        자른 띠(높이 5%)에 있던 것: 엔진 판 · © 한 줄 · 생성일. 표는 **한 줄도 안 잘랐다**(눈으로 확인).
-     ⚠ © 한 줄이 함께 잘렸다 — 이 쪽 푸터에 사이트 자신의 © 가 있다. -->
-<section class="hero" id="app"><div class="wrap">
-<p class="eyebrow">명상아티스트가 만든</p>
-<h2>전문가용 <em>운세그래프</em></h2>
-<p class="lead">사주 상담, 자미두수 상담, 타로 상담을 한 프로그램에서 다루려는 역술인과 상담사를 위해 만들었습니다.<br>전문가를 위한 운세상담 솔루션</p>
-<!-- 🔴 **전문가용 출시 기념가** (SITE-57 §2 · 소유자 확정 2026-09-25 — 출시 기념가 99,000원 · 정상가 199,000원)
-     🔴🔴 취소선 · 할인율 · 「→」 · 「원래 ○원」 없음 — 정상가는 **앞으로의 가격**으로만 한 줄 적는다(종전거래가격 규정 · WEB-65 §1 조사).
-     🔴 **글자로 둔다** — Play 인앱 결제라 가격 창구(/report/api/price)와 무관하다.
-        ⚠ **Play 인앱 가격이 바뀌면 이 두 줄도 바꾼다** — 배너 ③ · #app · 개인용 섹션 「전문가용 앱(99,000원)」 세 곳이다.
-     🔴 Play 단추 글자 · 「다운로드는 무료…」 줄은 그대로다. -->
-<p class="launch">출시 기념가 99,000원 · 기간 한정</p>
-<p class="launch-note">출시 기념 기간이 끝나면 정상가 199,000원으로 판매합니다.</p>
-<a class="cta" href="https://play.google.com/store/apps/details?id=com.jinazen.fortunegraph">Google Play 에서 받기</a>
-<p class="pricenote">다운로드는 무료이며, 앱 안에서 한 번 구매하면 계속 사용합니다. 구독이 아닙니다.</p>
-<div class="hero-device graph"><picture><source srcset="assets/img/site_04_report_v2_p1_crop.webp" type="image/webp"><img class="shot" src="assets/img/site_04_report_v2_p1_crop.png" alt="진아젠 운세그래프 결과지 첫 장 — 샘플 고객의 사주 원국표, 오행 · 용신 요약, 대운 흐름표와 대운 그래프" width="3368" height="2261" loading="lazy" decoding="async"></picture></div>
-</div></section>
-
-<section class="pad three"><div class="wrap"><div class="grid">
-<div><h3><span>四柱</span>사주 명반</h3>
-<p>사주팔자를 여덟 글자에서 멈추지 않고,<br>운세그래프까지 이어 드립니다.</p>
-<ul class="feat"><li>원국 · 지장간 · 십성 한 화면</li><li>대운·세운 흐름과 용신 기반 운세그래프</li><li>용신은 전문가가 직접 지정·변경</li></ul></div>
-<div><h3><span>紫微斗數</span>자미두수</h3>
-<p>북극성(자미성)을 중심으로 12궁에 별을 놓아<br>삶의 영역별 기운을 봅니다.</p>
-<ul class="feat"><li>12궁 명반 · 주성과 보조성 배치</li><li>명궁·신궁 중심의 구조 읽기</li><li>대운·세운의 록 · 권 · 과 · 기 배치</li></ul></div>
-<div><h3><span>TAROT</span>타로운명수</h3>
-<p>생년월일에서 나오는 운명수로 세 장의 카드를 뽑아<br>안과 밖과 올해의 흐름을 봅니다.</p>
-<ul class="feat"><li>내면카드 · 타고난 성향</li><li>외면카드 · 비치는 모습</li><li>올해운 · 그해의 흐름</li></ul></div>
-</div></div></section>
-
-<section class="pad alt feature"><div class="wrap">
-<div class="text"><h2>한 사람의 운명을,<br><b>한곳에서 입체적으로</b></h2>
-<p>만세력을 따로 켜고 자미두수를 따로 보고 타로를 또 따로 뽑던 일을 한 화면에서 끝냅니다.<br>사주 · 자미두수 · 타로운명수를 오가는 통합 솔루션을 경험해 보세요.</p>
-<ul><li>고객 등록 · 목록 · 통합 검색</li><li>고객별 상담 회차 및 이력 관리</li><li>상담 메모 및 특이사항 회차별 보관</li></ul></div>
-<div class="device"><picture><source srcset="assets/img/site_02_customer.webp" type="image/webp"><img class="screen wide" src="assets/img/site_02_customer.png" alt="고객목록 화면 — 이름·성별·생년월일과 사주명반 바로가기" width="2560" height="1440"></picture></div>
-</div></section>
-
-<section class="pad feature flip"><div class="wrap">
-<div class="text"><h2>기계가 할 일과 <b>사람이 할 일</b></h2>
-<p>여덟 글자를 세우고 흐름을 그리는 일은 앱이 합니다.<br>그것이 이 사람에게 무슨 뜻인지는 선생님이 말합니다.</p>
-<ul><li>계산 — 검수된 기준으로 앱이</li><li>용신 — 선생님이 직접 지정</li><li>해석 — 단정하지 않고 자리를 비워 둠</li></ul></div>
-<div class="device"><picture><source srcset="assets/img/site_03_wonguk.webp" type="image/webp"><img class="screen wide" src="assets/img/site_03_wonguk.png" alt="사주 원국표 화면 — 시·일·월·년 네 기둥의 천간지지와 십신, 옆에 대운 흐름표" width="2560" height="1440"></picture></div>
-</div></section>
-
-<section class="pad alt artist" id="artist"><div class="wrap">
-<div class="portrait"><img src="assets/img/artist.jpg" alt="명상아티스트 김진아" width="720" height="960"></div>
-<div>
-<p class="eyebrow">명상아티스트</p><h2>김진아 <small>Jina Kim</small></h2>
-<p class="quote">명상을 위한 여정</p>
-<p class="journey">어른을 위한 동화를 쓰고,<br>IT기술로 발명을,<br>인생을 운세그래프로 시각화하고,<br>마음을 다스리는 명상차와 함께 그 끝에 명상을 놓습니다.</p>
-<div class="chapters">
-<div class="ch"><div class="k">동화</div><div><h3>동화소설 『황금부리 : 잃어버린 시간을 찾아서』 글 · 그림</h3><p>황금부리는 부리를 만지면 소원이 이루어지는, 한국 전통의 태양의 새를 상징하여 완성한 행운 캐릭터입니다. 동화의 상상 속에서 태어나 현실의 삶 속으로 찾아온 따뜻한 친구입니다.</p></div></div>
-<div class="ch"><div class="k">기술</div><div><h3>IoT 미디어 필링티비 대표</h3><p>책 모양 안드로이드 단말기와 책꽂이 거치대를 발명해 광고플랫폼을 운영하고 한국·일본 법인을 세워, 한국과 일본에 누적 10,000대를 설치해 서비스했습니다. 캐논·롯데·공차 파트너십, 충전장치 기술특허 공동발명.</p></div></div>
-<div class="ch"><div class="k">명상</div><div><h3>명상록 『당신이 찻잔을 들 때』 · 천일차, 천월차, 자미차, 쌍화차(명상차)</h3><p>차를 마음을 바라보는 작은 의식으로 보고, 네 가지 명상차를 직접 블렌딩했습니다. 예술의전당 뮤지엄테라피 〈Chill your soul〉 명상전시(2025), 속초 영랑호 보광사 용연정의 '나홀로 명상의자'와 '사랑의 의자'를 만들었습니다.</p></div></div>
-</div>
-<ul class="facts"><li>한국전통 진또배기(솟대) 보존회 고문</li><li>2017 세계여성발명대회 GOLD · 2016 한국디자인진흥원 굿디자인 우수상</li><!-- 🔴 **「미국(FDA)」 → 「미국 수출」** (SITE-52 §2 · 소유자 2026-09-25) — ~~미국(FDA)~~
-     🔴 나머지 경력·수상·수치는 **한 글자도 바꾸지 않았다**(소유자 지시). -->
-<li>동우차 판매처 — 인천공항면세점 · 낙산사 · 미국 수출 · 일본 · 사우디 등</li></ul>
-<div class="thread"><b>자미차(紫微茶)</b>는 북극성의 기운을 담은 차, <b>자미두수(紫微斗數)</b>는 북극성으로 운명을 읽는 학문. 그래서 앱의 표식도 <b>북극성</b>입니다.<br>동화에서 IT융합기술로, IT융합기술에서 운세그래프로, 운세그래프에서 명상으로.</div>
-</div></div></section>
-
-<section class="pad teas" id="teas"><div class="wrap">
-<p class="eyebrow">日 月 星</p>
-<h2>해와 달과 별, <b>일월성신</b>을 차로</h2>
-<p class="sub">하늘을 우러르던 우리 민족의 정신적 원형을 세 잔의 차에 담았습니다.<br>해의 차, 달의 차, 북극성의 차.<br>동양의학 이론에 맞게 설계한 명상을 위한 한방차입니다.</p>
-<!-- 🔴 **차 문구는 그대로 둔다 — 되돌렸다** (SITE-52 §0 ③ · 소유자 2026-09-25 「증빙 있음」)
-     ⚠ 이 자리에는 하루 전 판정이 있었다: ~~「기능·함량 표현을 걷는다 — 성분 기준 확인 전까지」~~
-        (SITE-52 앞 판 · 커밋 603ad29). 🔴 **소유자가 뒤집었다** — 증빙이 있으므로 문구를 그대로 쓴다.
-     🔴 그래서 「건강차」·「식이섬유가 풍부한」을 **원래 글자로 되돌렸다**(네 언어).
-     ⚠ **지우지 않는다** — 걷었다가 되돌린 이력이 남아야 다음 사람이 같은 것을 또 묻지 않는다.
-     🔴 김진아 경력·수상·수치도 그대로다(증빙 있음). 이번에 바꾼 것은 「미국(FDA)」 → 「미국 수출」 하나뿐이다. -->
-<div class="grid">
-<div class="tea"><div class="hanja">日</div><div class="name">천일차<small>CHEONIL CHA · 天日茶</small></div><div class="desc">하늘에 뜬 해처럼 따뜻하고 활기찬 느낌을 담은 건강차</div><div class="img"><img src="assets/img/tea_cheonil.jpg" alt="천일차" width="1000" height="1000"></div></div>
-<div class="tea star"><div class="hanja">星</div><div class="name">자미차<small>JAMI CHA · 紫微茶</small></div><div class="desc">밤하늘 북극성의 기운을 상징하는 자미(紫微)처럼 깊은 휴식이 되는 차</div><div class="img"><img src="assets/img/tea_jami.jpg" alt="자미차" width="1000" height="1000"></div></div>
-<div class="tea"><div class="hanja">月</div><div class="name">천월차<small>CHEONWOL CHA · 天月茶</small></div><div class="desc">밤하늘의 달처럼 은은하고 부드러운 느낌의 식이섬유가 풍부한 건강차</div><div class="img"><img src="assets/img/tea_cheonwol.jpg" alt="천월차" width="1000" height="1000"></div></div>
-</div>
-<p class="note">동우차(東友茶) · 이스트프렌즈 · 기술특허 2건 · HACCP</p>
-<!-- 🔴 SITE-41 §2 — 한방차는 이스트프렌즈에서 판다. 다른 사업자 누리집이라 새 창 · rel="noopener noreferrer". -->
-<a class="cta" href="https://eastfriends.net/" target="_blank" rel="noopener noreferrer">이스트프렌즈에서 보기 ↗</a>
-</div></section>
-
-<!-- ── 매장 도입 (SITE-48 §3 · 소유자 확정 2026-09-25) ───────────────────────
-     🔴 **종전 본문을 갈음했다.** 그 두 문단은 전문가용 앱 설명(Play 스토어 「자세한 설명」
-        §1-3)을 글자 그대로 옮긴 것이라 **매장 사장님에게는 빈약했다**(소유자 2026-09-25).
-        「누구에게 맞나 · 무엇을 받나 · 무엇이 좋아지나」로 다시 썼다.
-        ~~사주·자미두수·타로운명수를 한곳에서 살펴보고… / 12궁 명반, 대운·세운 흐름표…~~
-        🔴 **옛 두 문단을 여기 남긴다** — 지우면 다음 사람이 「왜 바꿨나」를 처음부터 다시 조사한다.
-        ⚠ 그 글자는 사라지지 않았다 — 같은 내용이 #app · 세 기둥 띠에 그대로 있다.
-     🔴 **문안은 소유자 확정 글자 그대로다** — 제목 · 부제 · 본문 셋 · 카드 넷 · 다섯 줄 ·
-        좋은 점 넷 + 한 줄 · 도입 순서. 한 글자도 새로 짓지 않았다.
-     🔴 **숫자가 없다** — 매출 증가율 · 가격 · 요금제. 근거 없는 수치는 과장 광고이고 수익
-        구조는 아직 미정이다(소유자 2026-09-25). 그 자리는 「도입 조건은 매장에 맞춰 상담해
-        드립니다」 한 줄이 대신한다.
-     🔴 **매장 브랜드 리포트를 넣지 않았다** — 아직 없는 기능이다.
-     🔴 **문의 연결을 새로 만들지 않았다** — 종전 `.store-ask` 의 메일·전화 그대로다.
-        마지막 띠 제목 「매장 도입 문의」도 **종전 h2 글자 그대로**다(새 문안이 아니다).
-     🔴 **새 CSS 0 · 새 틀 0** — 쓴 것이 전부 이미 있던 것이다:
-       · 짙은 띠 `.store` · 두 칸 `.store .wrap` · `.store-right` · `.stands` — #space 와 같다
-       · 카드 `.teas` · `.path` · `.tea` — #path · 공간 체험 카드와 같다
-       · 세 칸 `.three` · `.feat` — 사주/자미두수/타로 띠와 같다   · 문의 칸 `.store-ask` — 종전 그대로
-     🔴 **그림은 기존 것뿐이다** — 키오스크 화면 캡처 둘(site_05 · site_06) · `alt` 도 #space 글자 그대로.
-        ⚠ 둘 다 대기화면·오행 결과라 **손님 정보가 없다**. 새 그림 0.
-     ⚠ 메뉴 「매장 도입」 라벨은 **한 글자도 안 늘렸다** — 761px 에서 en 여유가 8.3px 뿐이다(SITE-47).
-     ⚠ 「키오스크」 낱말 — SITE-41 판정대로 쓴다(소유자 문안 안에 있는 글자다). -->
-<section class="pad store" id="store"><div class="wrap">
-<div><h2>매장에 <b>진아젠을 더하세요</b></h2>
-<p><b>손님이 머물고, 다시 찾는 체험 공간</b></p>
-<p>손님이 키오스크에 생년월일을 넣으면 운세그래프가 종이로 나옵니다.</p>
-<p>자신의 흐름을 읽고, 나에게 맞는 차와 굿즈를 고르고, 잠시 머뭅니다.</p>
-<p>진아젠은 이 경험을 매장에 그대로 옮겨 드립니다.</p></div>
-<!-- 🔴 **매장 도입 그림을 뺐다** (SITE-50 §4 · 소유자 지적 2026-09-25 · SITE-53 이 남긴 되풀이)
-     까닭: 이 띠의 키오스크 그림(오행 결과 site_06)이 **공간 띠의 두 장 중 하나와 같은 그림**이었다.
-        SITE-52 는 두 장 → 한 장, SITE-53 은 대기화면 → 오행 결과로 바꿨지만 되풀이는 남아 있었다.
-     🔴 공간 띠의 두 장(site_05 · site_06)은 **그대로다** — 그림 파일도 지우지 않았다.
-     ⚠ 오른쪽 열(store-right)을 통째로 걷었다 — 빈 열만 남기면 뜻 없는 틀이 된다. 글은 왼쪽 열 그대로다.
-     ⚠ 아래 두 주석(SITE-53 §5 · SITE-52 §5 ③)은 **지우지 않는다** — 이 자리가 왜 두 번 바뀌었는지가 남아야 한다. -->
-<!-- 🔴 **매장 도입 그림을 결과 화면으로 바꿨다** (SITE-53 §5 · 소유자 확정 2026-09-25)
-     ~~대기화면(site_05)~~ → **오행 결과(site_06)**. 매장 도입에서 보여 줄 것은 「무엇이 나오는가」다.
-     ⚠ **되풀이 수는 그대로다** — 공간 띠가 두 장을 다 갖고 있어, 겹치는 그림이 site_05 에서
-        site_06 으로 **옮겨졌을 뿐**이다. 없애려면 공간 띠에서 한 장을 빼야 한다 — {{소유자 확인}}. -->
-<!-- 🔴 **키오스크 그림을 한 장으로 줄였다** (SITE-52 §5 ③ · 2026-09-25) — 바로 위 공간 띠와 **같은 두 장**이었다.
-     남긴 것은 대기화면(site_05)이다 — 매장 도입에서 먼저 보여 줄 것은 「손님이 처음 보는 화면」이다.
-     ~~오행 결과(site_06)~~ 는 공간 띠에 그대로 있다(지운 것이 아니라 **한 곳으로 모았다**). -->
-</div></section>
-
-<!-- 이런 곳에 잘 맞습니다 — 틀은 공간 체험 카드 넷(`.teas .path .grid` · `.tea`)과 같다. -->
-<section class="pad alt teas path"><div class="wrap">
-<h2>이런 곳에 <b>잘 맞습니다</b></h2>
-<div class="grid">
-<div class="tea"><div class="hanja">①</div><div class="name">카페 · 사주카페</div><div class="desc">기다리는 시간이 체험이 됩니다. 결과지를 들고 이야기가 이어집니다</div></div>
-<div class="tea"><div class="hanja">②</div><div class="name">관광지</div><div class="desc">여행의 기념이 되는 한 장. 그날의 운세를 들고 떠납니다</div></div>
-<div class="tea"><div class="hanja">③</div><div class="name">고속도로 휴게소</div><div class="desc">짧게 머물러도 끝나는 체험. 직원 없이 키오스크가 안내합니다</div></div>
-<div class="tea"><div class="hanja">④</div><div class="name">쇼핑센터</div><div class="desc">발길을 멈추게 하는 자리. 굿즈 판매로 이어집니다</div></div>
-</div>
-</div></section>
-
-<!-- 무엇을 받나 · 무엇이 좋아지나 · 어떤 차례로 — 틀은 사주/자미두수/타로 세 칸 띠(`.three`)와 같다.
-     ⚠ 각 줄 앞의 「—」는 `.three .feat li::before` 가 그리는 것이다(글자가 아니다). -->
-<section class="pad three"><div class="wrap"><div class="grid">
-<div><h3>함께 드리는 것</h3>
-<ul class="feat">
-<li><b>키오스크</b> 손님이 직접 입력·결제·출력</li>
-<li><b>카운터 앱</b> 직원이 접수·결제·재출력을 관리</li>
-<li><b>결과지</b> A4 양면 1장 · 사주·운세그래프·타로·개운법</li>
-<li><b>굿즈 · 한방차</b> 결과지의 개운법과 이어지는 오행 굿즈와 차</li>
-<li><b>운영 지원</b> 설치 · 교육 · 통계 확인</li>
-</ul></div>
-<div><h3>매장에 좋은 점</h3>
-<ul class="feat">
-<li>결과지 판매가 매장 매출이 됩니다</li>
-<li>결과지의 개운법이 굿즈·차 판매로 자연스럽게 이어집니다</li>
-<li>직원이 운세를 몰라도 운영할 수 있습니다</li>
-<li>손님이 머무는 시간이 늘어납니다</li>
-</ul>
-<p>도입 조건은 매장에 맞춰 상담해 드립니다</p></div>
-<div><h3>도입 순서</h3>
-<p>문의 → 매장 방문·상담 → 설치·교육 → 개시</p>
-<a class="cta" href="#contact">문의하기 ↓</a></div>
-</div></div></section>
-
-<!-- 🔴 **문의 블록을 하나로 합쳤다** (SITE-52 §5 ④ · 2026-09-25) — 한 쪽에 문의 칸이 **둘**이었다
-     (매장 도입 끝의 짙은 띠 · 맨 아래 「문의하기」). 같은 메일·같은 전화라 손님이 어디로 갈지 고른다.
-     걷은 것: ~~`<section class="pad store">` 「매장 도입 문의」 + `.store-ask`(메일 · 전화 · 안내 두 줄)~~
-     🔴 **안내 두 줄은 한 곳도 잃지 않았다** — 「평일 10:00~17:00」을 아래 문의 칸의 안내에 **합쳤다**.
-     🔴 **새 연락처를 만들지 않았다.** 대신 이 자리에서 아래 문의 칸으로 **가는 길**을 하나 둔다. -->
-
-<section class="pad about" id="company"><div class="wrap">
-<div><h2>JINAZEN</h2>
-<p class="lede">명상이 예술이 되는 순간.</p>
-<p>진아젠은 누구나 명상을 통해 자기만의 예술을 찾는 곳입니다.<br>운세그래프로 삶의 흐름을 읽고, 차와 명상으로 그 흐름에 머무릅니다.</p></div>
-<div class="contact" id="contact"><h2>문의하기</h2>
-<a href="mailto:jina@jinazen.com">jina@jinazen.com</a>
-<a href="tel:+82-70-8287-1733">070-8287-1733</a>
-<p class="meta">매장 도입 · 커스터마이징 · 제휴<br>평일 10:00~17:00 · 응답은 영업일 기준 1~2일</p></div>
-</div></section>
-
 </main>
 <footer><div class="wrap">
 <p class="disclaimer">※ 본 앱은 상담을 위한 참고 도구이며, 결과를 단정하거나 중요한 의사결정을 대신하지 않습니다.</p>
 <div class="credits">
-<div class="cr"><b>기획</b><span>명상아티스트 김진아</span><b lang="en">Planning</b><span lang="en">Meditation Artist Jina Kim</span></div>
-<div class="cr"><b>개발</b><span>尹淡(윤담)</span><b lang="en">Development</b><span lang="en">Yoondam</span></div>
-<div class="cr"><b>감수</b><span>압구정도사 진용</span><b lang="en">Supervision</b><span lang="en">Master Jinyong</span></div>
+<div class="cr"><b>기획</b><span>명상아티스트 김진아</span></div>
+<div class="cr"><b>개발</b><span>尹淡(윤담)</span></div>
+<div class="cr"><b>감수</b><span>진용 선생님</span></div>
 </div>
-<!-- 사업자 정보는 사업자등록증·통신판매업신고증과 글자 단위로 맞춘다. 세 언어 페이지 모두 한국어 원문 그대로 둔다. -->
+<nav class="links" aria-label="안내">
+<a href="business/">사업자 · 전문가</a>
+<a href="https://jinazen.com/report/legal/terms">이용약관</a>
+<a href="privacy/">개인정보 처리방침</a>
+<a href="https://jinazen.com/report/legal/refund">환불 기준</a>
+<a href="business/#contact">문의하기</a>
+</nav>
+<!-- 사업자 정보는 사업자등록증·통신판매업신고증과 글자 단위로 맞춘다. 한 글자도 바꾸지 않는다(옛 화면의 줄 그대로). -->
 <div class="biz" lang="ko">
 <span>상호 진아젠</span><span>대표자 김진아</span><span>사업자등록번호 832-19-02353</span><span>통신판매업신고 제2026-고양덕양구-2162호</span>
 <span>주소 경기도 고양시 덕양구 꽃마을로 36, 14층 1403호 (DMC스타비즈 6st) (향동동)</span>
 <span>전화 070-8287-1733</span><span>이메일 <a href="mailto:jina@jinazen.com">jina@jinazen.com</a></span><span>호스팅 Cloudflare, Inc.</span>
 </div>
-<!-- 🔴 SITE-40 §3 — 메뉴에서 뺀 회사소개를 여기로. -->
-<!-- 🔴 **푸터 「회사소개」를 뺐다** (SITE-50 §3 · 소유자 지적 2026-09-25)
-     까닭: 그 링크는 **푸터 바로 위 블록**(회사·문의 · 닻 company)으로 가서, 눌러도 화면이 거의 움직이지 않았다.
-     ~~회사소개 · 개인정보처리방침~~ → 개인정보처리방침 하나. 🔴 방침 링크 · ?mode=privacy 는 **무변경**.
-     ⚠ 닻 company 는 **그대로 둔다** — 이 사이트 안에서 그리로 가는 링크는 이것뿐이었고(SITE-50 에서 전수 확인),
-        밖에서 그 주소를 걸어 둔 곳이 있을 수 있다. 위 SITE-40 §3 주석도 지우지 않는다(함정 26). -->
-<div class="row">
-<span>© JinaZen. All rights reserved.</span>
-<span><a href="privacy/">개인정보처리방침</a></span>
-</div>
+<div class="row"><span>© JinaZen. All rights reserved.</span></div>
 </div></footer>
+<nav class="tab" aria-label="아래 메뉴"><ul>
+<li><a class="on" aria-current="page" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/></svg>홈</a></li>
+<li><a href="#fortune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="m5 14 4-4 3 3 6-7"/></svg>운세</a></li>
+<li><a href="#consult"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg>상담</a></li>
+<li><a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>쇼핑</a></li>
+<li><a href="https://jinazen.com/login/?next=/mypage/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>마이</a></li>
+</ul></nav>
 </body></html>
