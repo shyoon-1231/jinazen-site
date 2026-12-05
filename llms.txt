@@ -19,7 +19,9 @@
 - [홈페이지](https://jinazen.com/): 진아젠 소개와 매장 안내
 - [운세그래프 안내](https://jinazen.com/report/): 온라인 운세그래프가 무엇을 보여 주는지, 결제와 다시 보기 방법
 - [마법사의 집](https://jinazen.com/report/house): 온라인 운세 보기의 첫 화면
-- [예시 보기](https://jinazen.com/report/sample/saju): 결제 전에 볼 수 있는 예시 결과
+- [예시 보기 · 사주명반](https://jinazen.com/report/sample/saju): 결제 전에 볼 수 있는 예시 결과
+- [예시 보기 · 자미두수](https://jinazen.com/report/sample/ziwei): 결제 전에 볼 수 있는 예시 결과
+- [예시 보기 · 타로운명수](https://jinazen.com/report/sample/tarot): 결제 전에 볼 수 있는 예시 결과
 - [개인정보 처리방침](https://jinazen.com/privacy/)
 
 ## 책
