@@ -87,6 +87,8 @@
      자세한 규칙은 assets/account.js 머리말. -->
 <script>try{var h=localStorage.getItem("jz_login_hint"),c=document.documentElement.classList;if(h==="1")c.add("jz-in");else if(h!=="0"){c.add("jz-wait");setTimeout(function(){c.remove("jz-wait")},600)}}catch(e){}</script>
 <script src="assets/account.js" defer></script>
+<!-- 🔴 TASK-SITE-2a-2 — 접는 메뉴 닫힘(항목 · 바깥 · 단추 · 화면 내림 · 뒤로 가기). 자세한 규칙은 assets/home2.js 머리말. -->
+<script src="assets/home2.js" defer></script>
 <!-- 🔴 **개인용 가격 글자** (SITE-57 §1 · 소유자 확정 2026-09-25) — 창구(/report/api/price · WEB-84 §2)에서 읽어 채운다.
      🔴 숫자를 HTML 에 박아 두지 않는다 — 못 읽음 · 2초 초과 · 스크립트 꺼짐이면 「구매하기」 · 가격 칸 빈 칸 그대로.
      🔴 머리띠 로그인(위 두 줄)과 **따로 돈다** — 서로의 결과를 읽지 않는다. 자세한 규칙은 assets/price.js 머리말. -->
@@ -97,35 +99,41 @@
 </head>
 <body>
 <a class="skip" href="#top">본문으로 건너뛰기</a>
+<!-- 위 띠 (2a-2) — 휴대폰: 로고 · 「마법사의 집」 · 메뉴 단추만. 「로그인/마이」 는 접는 메뉴 안과 아래 고정 메뉴의 「마이」 로 옮겼다.
+     컴퓨터: 메뉴 다섯 · 「로그인」 또는 「마이」 하나(assets/account.js 가 정한다) · 언어. -->
 <header class="top"><div class="wrap">
 <a class="brand" href="./" aria-label="진아젠 마법사의 집 — 첫 화면"><img src="assets/img/jinazen_logo_515x188.png" alt="JINAZEN 진아젠" width="515" height="188"><span class="sub">마법사의 집</span></a>
 <nav class="menu" aria-label="메뉴">
-<a class="m" href="#fortune">운세 보기</a>
-<a class="m" href="#consult">상담</a>
-<a class="m" href="#learn">배우기</a>
-<a class="m" href="#shop">쇼핑</a>
-<a class="m" href="#story">진아젠 이야기</a>
-<!-- 「마이」 또는 「로그인」 하나만 — 기본은 「로그인」, 로그인한 손님에게만 assets/account.js 가 「마이」 로 바꾼다(묻는 곳 /report/auth/me). -->
+<a href="#fortune">운세 보기</a>
+<a href="#consult">상담</a>
+<a href="#learn">배우기</a>
+<a href="#shop">쇼핑</a>
+<a href="#story">진아젠 이야기</a>
 <a class="mypage" href="https://jinazen.com/login/?next=/mypage/" data-in-href="https://jinazen.com/mypage/"><span class="acct-out">로그인</span><span class="acct-in">마이</span></a>
 </nav>
 <div class="lang" aria-label="언어"><b>KO</b><a href="en/">EN</a><a href="ja/">JA</a><a href="zh/">中文</a></div>
-<details class="more"><summary aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+<details class="more"><summary aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
 <div class="sheet">
 <a href="#fortune">운세 보기</a><a href="#consult">상담</a><a href="#learn">배우기</a><a href="#shop">쇼핑</a><a href="#story">진아젠 이야기</a>
+<!-- 로그인한 손님에게는 「마이」 로 보인다(html.jz-in). 주소는 하나다 — 로그인돼 있으면 웹이 마이로 보낸다. -->
+<a class="acct" href="https://jinazen.com/login/?next=/mypage/"><span class="acct-out">로그인</span><span class="acct-in">마이</span></a>
 <div class="langs"><b>KO</b><a href="en/">EN</a><a href="ja/">JA</a><a href="zh/">中文</a></div>
 </div></details>
 </div></header>
 <main id="top">
-<!-- ══ 첫 화면 (TASK-SITE-2a) ══
-     큰 제목은 대표 확정 글자 그대로. 보조 글 · 작은 글은 구성안 4.
+<!-- ══ 첫 화면 (TASK-SITE-2a · 2a-2) ══
+     큰 제목 · 보조 글은 대표 확정 글자 그대로. 작은 글은 구성안 4.
+     🔴 바탕은 옅은 아이보리. 노랑은 황금부리 뒤 둥근 자리와 첫째 버튼뿐이다(2a-2).
      🔴 생년월일 칸은 마법사의 집 무료 운명수 길(POST /report/house/num)로 보낸다 — 그 길이 받는 이름 그대로:
         calendarType(양력|음력) · birth_year · birth_month · birth_day · isLeapMonth(1). 웹 코드는 고치지 않았다.
      🔴 주소는 절대 주소다 — 미리 보기 주소(pages.dev)에서도 운영 웹으로 간다.
      🔴 황금부리는 자세 08(두 팔 올림) 한 장 — 크기(1000×1125 → 640×720 · 같은 비율)와 형식(PNG → WebP)만 줄였다. -->
 <section class="hero"><div class="wrap">
-<img class="duck" src="assets/img/burri_arms_up_640.webp" alt="황금부리" width="640" height="720" fetchpriority="high">
+<div class="intro">
+<div class="duck"><img src="assets/img/burri_arms_up_640.webp" alt="황금부리" width="640" height="720" fetchpriority="high"></div>
 <div><h1>내 운의 흐름을 그래프로 만나 보세요</h1>
-<p class="lede">생년월일을 넣으면 타고난 성향과 시기별 흐름을 보여 드려요.</p></div>
+<p class="lede">먼저 나의 숫자를 무료로 보고, 운세그래프로 이어 가세요.</p></div>
+</div>
 <form class="birth" method="post" action="https://jinazen.com/report/house/num" accept-charset="utf-8" autocomplete="off" data-birth-form>
 <div class="row"><span class="label" id="birth-label">생년월일</span>
 <div class="seg" role="radiogroup" aria-label="달력"><label><input type="radio" name="calendarType" value="양력" checked>양력</label><label><input type="radio" name="calendarType" value="음력">음력</label></div></div>
@@ -136,7 +144,7 @@
 </div>
 <label class="check"><input type="checkbox" name="isLeapMonth" value="1">윤달</label>
 <div class="acts">
-<button class="btn ink wide" type="submit">무료로 먼저 보기</button>
+<button class="btn burri wide" type="submit">무료로 먼저 보기</button>
 <a class="btn wide" href="#fortune">운세 보기</a>
 </div>
 <p class="fine">상담을 위한 참고 자료입니다.</p>
@@ -146,11 +154,11 @@
 <script>(function(){var s=document.querySelector("[data-year]");if(!s)return;var y=new Date().getFullYear(),top=+s.options[1].value;for(var v=top+1;v<=y;v++){var o=document.createElement("option");o.value=o.textContent=String(v);s.insertBefore(o,s.options[1])}})();</script>
 
 <!-- ══ 세 단계 — 구성안 4 글자 그대로 ══ -->
-<section class="sec alt" aria-label="세 단계"><div class="wrap">
-<ol class="steps">
-<li><span class="n">1</span><div><b>생년월일 넣기</b><span class="d">1분이면 됩니다.</span></div></li>
-<li><span class="n">2</span><div><b>그래프로 흐름 보기</b><span class="d">좋은 때와 쉬어 갈 때를 한눈에 봅니다.</span></div></li>
-<li><span class="n">3</span><div><b>이어 가기</b><span class="d">상담, 어울리는 차, 배움으로 이어집니다.</span></div></li>
+<section class="sec alt center" aria-label="세 단계"><div class="wrap">
+<ol class="grid c3">
+<li class="tea"><div class="hanja">①</div><div class="name">생년월일 넣기</div><div class="desc">1분이면 됩니다.</div></li>
+<li class="tea"><div class="hanja">②</div><div class="name">그래프로 흐름 보기</div><div class="desc">좋은 때와 쉬어 갈 때를 한눈에 봅니다.</div></li>
+<li class="tea"><div class="hanja">③</div><div class="name">이어 가기</div><div class="desc">상담, 어울리는 차, 배움으로 이어집니다.</div></li>
 </ol>
 </div></section>
 
@@ -159,25 +167,25 @@
         동전점 · 묶음은 여는 주소가 없어 카드를 만들지 않았다.
      🔴 이름 · 설명은 구성안과 지금 화면의 글이다(새로 짓지 않음). 금액은 화면 파일에 적지 않는다.
      🔴 값은 창구가 있는 운세그래프만 assets/price.js 가 열릴 때 읽어 얹는다(/report/api/price). 못 읽으면 값 자리만 빈다. 1년 운세는 읽을 창구가 없어 값 없이 낸다. -->
-<section class="sec" id="fortune"><div class="wrap">
+<section class="sec center" id="fortune"><div class="wrap">
 <h2>운세 보기</h2>
 <p class="sub">궁금한 것부터 골라 보세요.</p>
-<div class="cards">
-<article class="card" data-product="num">
-<h3>운명수 <span class="tag">무료</span></h3>
-<p>생년월일로 나의 숫자</p>
-<div class="acts"><a class="btn burri wide" href="https://jinazen.com/report/house">나의 숫자 보기</a></div>
+<div class="grid c3">
+<article class="tea" data-product="num">
+<h3 class="name">운명수<span class="tag">무료</span></h3>
+<p class="desc">생년월일로 나의 숫자</p>
+<div class="acts"><a class="btn fill wide" href="https://jinazen.com/report/house">나의 숫자 보기</a></div>
 </article>
-<article class="card" data-product="year">
-<h3>1년 운세</h3>
-<p>생년월일과 보고 싶은 해를 고르면, 매장 1년 운세 종이와 같은 내용으로 그 해의 흐름과 열두 달을 보여 드려요.</p>
-<div class="acts"><a class="btn burri wide" href="https://jinazen.com/report/year">보러 가기</a></div>
+<article class="tea" data-product="year">
+<h3 class="name">1년 운세</h3>
+<p class="desc">생년월일과 보고 싶은 해를 고르면, 매장 1년 운세 종이와 같은 내용으로 그 해의 흐름과 열두 달을 보여 드려요.</p>
+<div class="acts"><a class="btn fill wide" href="https://jinazen.com/report/year">보러 가기</a></div>
 </article>
-<article class="card" data-product="graph">
-<h3>운세그래프</h3>
-<p>생년월일 하나로 사주명반·자미두수·타로운명수와 나의 운세그래프를 봅니다.</p>
-<p class="price" data-price-when><span class="tag badge" data-price-badge hidden></span><span data-price-tpl="{p}원"></span><small>부가세 포함</small></p>
-<div class="acts"><a class="btn burri wide" href="https://jinazen.com/report/new" data-price-tpl="{p}원 구매하기">구매하기</a>
+<article class="tea" data-product="graph">
+<h3 class="name">운세그래프</h3>
+<p class="desc">생년월일 하나로 사주명반·자미두수·타로운명수와 나의 운세그래프를 봅니다.</p>
+<p class="price" data-price-when><span class="tag" data-price-badge hidden></span><span data-price-tpl="{p}원"></span><small>부가세 포함</small></p>
+<div class="acts"><a class="btn fill wide" href="https://jinazen.com/report/new" data-price-tpl="{p}원 구매하기">구매하기</a>
 <a class="btn wide" href="https://jinazen.com/report/sample">예시 화면 보기</a></div>
 </article>
 </div>
@@ -186,12 +194,12 @@
 
 <!-- ══ 상담 · 쇼핑 · 배우기 · 진아젠 이야기 — 2b 에서 채운다. 2a 는 구역 이름과 「준비 중」 한 줄만 ══
      옛 화면의 공간 · 김진아 소개 · 차 · 철학 글은 2b 범위라 이 화면에서 뺐다(구성안 6 의 차 문구 · 「동우차」 · 사진 포함). -->
-<section class="sec alt" aria-label="준비 중인 구역"><div class="wrap">
-<div class="soon">
-<section id="consult"><h2>상담</h2><p>준비 중</p></section>
-<section id="shop"><h2>쇼핑</h2><p>준비 중</p></section>
-<section id="learn"><h2>배우기</h2><p>준비 중</p></section>
-<section id="story"><span id="space"></span><h2>진아젠 이야기</h2><p>준비 중</p></section>
+<section class="sec alt center" aria-label="준비 중인 구역"><div class="wrap">
+<div class="grid c4 half">
+<section class="tea" id="consult"><h2 class="name">상담</h2><p class="desc">준비 중</p></section>
+<section class="tea" id="shop"><h2 class="name">쇼핑</h2><p class="desc">준비 중</p></section>
+<section class="tea" id="learn"><h2 class="name">배우기</h2><p class="desc">준비 중</p></section>
+<section class="tea" id="story"><span id="space"></span><h2 class="name">진아젠 이야기</h2><p class="desc">준비 중</p></section>
 </div>
 </div></section>
 </main>
@@ -206,7 +214,7 @@
 <a href="business/">사업자 · 전문가</a>
 <a href="https://jinazen.com/report/legal/terms">이용약관</a>
 <a href="privacy/">개인정보 처리방침</a>
-<a href="https://jinazen.com/report/legal/refund">환불 기준</a>
+<a href="https://jinazen.com/report/legal/refund">환불 정책</a>
 <a href="business/#contact">문의하기</a>
 </nav>
 <!-- 사업자 정보는 사업자등록증·통신판매업신고증과 글자 단위로 맞춘다. 한 글자도 바꾸지 않는다(옛 화면의 줄 그대로). -->
