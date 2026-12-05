@@ -101,6 +101,12 @@ html.jz-in .more .sheet a.acct .acct-in{display:inline}
 .check input{width:20px;height:20px;accent-color:var(--ink)}
 .birth .acts{display:grid;gap:10px}
 .birth .fine{font-size:13px;line-height:1.9;color:var(--ink-soft);text-align:center}
+/* 🔴 2a-3 — 휴대폰 너비에서만: 첫째 버튼이 첫 화면에 가깝게 오도록 위 여백 → 황금부리 → 제목과 카드 사이 순서로 줄였다.
+   황금부리는 160px 밑으로 내리지 않는다(대표 지시). 글자 굵기 · 크기 · 색 · 구역 사이 여백 · 컴퓨터 너비는 그대로다. */
+@media(max-width:559px){
+  .hero .wrap{padding-top:16px;gap:16px}
+  .duck{width:160px}
+}
 @media(min-width:960px){
   .hero .wrap{grid-template-columns:1fr 400px;align-items:center;gap:56px;padding-top:96px;padding-bottom:104px}
   .hero .intro{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:40px;text-align:left}
