@@ -22,6 +22,8 @@
 - [예시 보기 · 사주명반](https://jinazen.com/report/sample/saju): 결제 전에 볼 수 있는 예시 결과
 - [예시 보기 · 자미두수](https://jinazen.com/report/sample/ziwei): 결제 전에 볼 수 있는 예시 결과
 - [예시 보기 · 타로운명수](https://jinazen.com/report/sample/tarot): 결제 전에 볼 수 있는 예시 결과
+- [진아젠 이야기](https://jinazen.com/story/): 진아젠의 생각과 김진아 대표 소개
+- [사업자 · 전문가](https://jinazen.com/business/): 내 공간에 운세그래프를 들이는 방법과 전문가용 앱 안내
 - [개인정보 처리방침](https://jinazen.com/privacy/)
 
 ## 책
