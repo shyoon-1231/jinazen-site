@@ -290,43 +290,39 @@ footer .biz a{color:inherit}
 
 /* ══ 2b-2 (2026-12-06) — 첫째 버튼이 첫 화면에 · 휴대폰 길이 줄이기. 글자 굵기 · 크기 · 색은 그대로. ══ */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* 컴퓨터 너비의 쇼핑 놓임은 앞 판과 같다: 차 넷 → 잇는 글 → 황금부리 → 책 */
-.shopflow{display:flex;flex-direction:column}
-.shelf{display:contents}
-.shelf>li{list-style:none}
-.shopflow{--gap:24px}
-@media(min-width:720px){
-  .shopflow{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;max-width:880px;margin:36px auto 0}
-  .shelf>.tea{order:1}
-  .teanote{order:2;grid-column:1/-1}
-  .shelf>.gb{order:3;grid-column:1/-1}
-  .shelf>.bk-h{order:4;grid-column:1/-1}
-  .shelf>.book{order:5;grid-column:span 2;margin-top:36px}
-  .shelf>.bk-h .sub-h,.shelf>.gb .sub-h{margin-top:56px}
-  .shelf>.book+.book{margin-left:0}
-}
-@media(min-width:960px){.shopflow{max-width:none}.shelf>.gb .wide-img{max-width:880px}}
-/* 휴대폰 — 옆으로 넘기는 한 줄 */
+/* 🔴 2b-5 — 쇼핑 두 줄(차 넷 / 황금부리 · 책 둘). 휴대폰은 옆으로 넘기고, 720px 이상은 나란히. */
+.shelf{list-style:none;display:grid;gap:24px;max-width:880px;margin:36px auto 0;padding:0}
+.shelf>li{list-style:none;min-width:0}
+.shelf.r-tea{grid-template-columns:repeat(4,1fr)}
+.shelf.r-gb{grid-template-columns:1.2fr 1fr 1fr;align-items:stretch}
+.shelf>.gb{border:1px solid var(--line);border-radius:14px;background:#fff;padding:26px 18px 22px;text-align:center;display:flex;flex-direction:column}
+.shelf>.gb .name{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.shelf>.gb .desc{margin-top:10px;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+.shelf>.gb .img{margin-top:auto;padding-top:16px}
+.shelf>.gb .img img{border-radius:8px;width:100%}
+.shelf.r-gb>.book{grid-template-columns:1fr;text-align:center;justify-items:center;align-content:start}
+.shelf.r-gb>.book .cover{max-width:110px}
+.teanote .sub{margin-top:26px}
+.r-gb{margin-top:28px}
+@media(max-width:959px) and (min-width:720px){.shelf.r-gb{grid-template-columns:repeat(3,1fr);gap:16px}}
 @media(max-width:719px){
-  .shopflow{margin-top:28px}
   .shelf{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
-    margin:0 -28px;padding:4px 28px 14px;scroll-padding-left:28px}
+    max-width:none;margin:28px -28px 0;padding:4px 28px 14px;scroll-padding-left:28px}
   .shelf:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-  .shelf>li{flex:0 0 62%;scroll-snap-align:start;min-width:0}
+  .shelf>li{flex:0 0 62%;scroll-snap-align:start}
   .shelf>.tea{padding:18px 14px 14px}
   .shelf>.tea .img{margin-top:12px}
-  .shelf>.gb{flex-basis:78%;border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 14px 14px;text-align:center;display:flex;flex-direction:column}
-  .shelf>.gb .sub-h{margin-top:0;font-size:16px}
-  .shelf>.gb .sub{margin-top:10px;font-size:13.5px;line-height:1.7}
-  .shelf>.gb .wide-img{margin-top:auto;border-radius:8px}
-  .shelf>.gb .wide-img img{margin-top:0}
-  .shelf>.bk-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);flex:none}
-  .shelf>.book{flex-basis:78%;grid-template-columns:84px 1fr;gap:14px;padding:16px}
+  .shelf>.gb{flex-basis:78%;padding:18px 14px 14px}
+  .shelf.r-gb>.book{flex-basis:78%;grid-template-columns:84px 1fr;gap:14px;padding:16px;text-align:left;justify-items:stretch}
+  .shelf.r-gb>.book .cover{max-width:none}
+  .r-gb{margin-top:20px}
   .teanote .sub{margin-top:18px}
   .teanote .acts{margin-top:20px}
   /* 세 단계 — 세 칸 한 줄 */
-  .grid.trio{grid-template-columns:repeat(3,1fr);gap:8px;max-width:none}
-  .grid.trio .tea{padding:16px 8px 14px}
+  /* 2b-5 — 제목 셋이 한 줄 · 설명 줄 수 차이가 한 줄 안이 되게 칸을 넓혔다(글자 크기는 그대로 16 · 13.5px): 양옆 여백으로 16px 씩 나가고(좌우 여백 28 → 12px) 칸 사이 6px · 칸 안 좌우 여백 8 → 4px */
+  .grid.trio{grid-template-columns:repeat(3,1fr);gap:6px;max-width:none;margin-left:-16px;margin-right:-16px}
+  .grid.trio .tea{padding:16px 4px 14px}
+  .grid.trio .tea .name{white-space:nowrap}
   .grid.trio .tea .hanja{font-size:26px}
   .grid.trio .tea .name{margin-top:10px}
   .grid.trio .tea .desc{margin-top:8px}
