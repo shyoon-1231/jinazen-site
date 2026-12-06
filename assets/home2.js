@@ -82,3 +82,21 @@
     if (d.open && (e.key === "Escape" || e.key === "Esc")) { close(false); var s = d.querySelector("summary"); if (s) s.focus(); }
   });
 })();
+
+/* 매장 소개 글 접기 (TASK-SITE-2b-3) — 휴대폰 너비에서만 두 문단 뒤를 접고 「더 보기」 를 보인다.
+   글은 처음부터 HTML 에 있다. 이 파일이 없으면 접지 않는다(다 보인다). 컴퓨터 너비에서는 모양 파일이 접힘을 무시한다. */
+(function () {
+  var box = document.querySelector("[data-fold]");
+  if (!box) return;
+  var b = box.querySelector(".more-btn");
+  if (!b) return;
+  box.classList.add("folded");
+  b.hidden = false;
+  b.addEventListener("click", function () {
+    box.classList.remove("folded");
+    b.setAttribute("aria-expanded", "true");
+    b.hidden = true;
+    var p = box.querySelector(".more-txt p");
+    if (p) { p.setAttribute("tabindex", "-1"); p.focus({ preventScroll: true }); }
+  });
+})();

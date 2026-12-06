@@ -366,3 +366,54 @@ footer .biz a{color:inherit}
   /* 「윤달」 은 음력을 골랐을 때만 — 양력일 때는 자리도 차지하지 않는다 */
   .birth:has(input[name="calendarType"][value="양력"]:checked) .check{display:none}
 }
+
+/* ══ 2b-3 (2026-12-06) — 첫 화면 「밤하늘과 그래프」 (대표결정 66번). 머리띠 · 아래 구역은 그대로. ══
+   🔴 새 색은 여기의 이름 붙은 값뿐이다:
+      --night  #0F1626  첫 화면 바탕(검정에 가까운 남색 · 옛 메인의 검정 구역 #111 과 어울리는 값)
+      --on-night #F6F3EC 제목 글자(웹 /report 의 밤 구역 글자 값과 같다)
+      --on-night-soft rgba(246,243,236,.80) 보조 글
+      --star  #F6F3EC  별 · --line-gold #D4B26A 금색 선과 점(웹의 밤 화면 금색 값과 같다) */
+:root{--night:#0F1626;--on-night:#F6F3EC;--on-night-soft:rgba(246,243,236,.80);--star:#F6F3EC;--line-gold:#D4B26A}
+.hero.night{position:relative;overflow:hidden;background:var(--night);border-bottom:0;color:var(--on-night)}
+.hero.night .wrap{position:relative;z-index:1}
+.hero.night h1{color:var(--on-night)}
+.hero.night .lede{color:var(--on-night-soft)}
+.hero.night .duck::before{box-shadow:0 0 0 10px rgba(245,197,24,.10)}
+.hero.night .birth{color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35);border-color:transparent}
+.sky{position:absolute;left:0;width:100%;pointer-events:none;z-index:0}
+.sky .stars circle{fill:var(--star);opacity:.85}
+.sky .north{fill:var(--star);opacity:.9}
+.sky .line{fill:none;stroke:var(--line-gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:jz-draw 1.5s cubic-bezier(.4,0,.2,1) .25s forwards}
+.sky .pts circle{fill:var(--line-gold);opacity:0;animation:jz-pt .4s ease-out 1.5s forwards}
+.sky .stars .tw{animation:jz-tw 4.2s ease-in-out infinite}
+.sky .stars .tw2{animation:jz-tw 5.6s ease-in-out 1.3s infinite}
+@keyframes jz-draw{to{stroke-dashoffset:0}}
+@keyframes jz-pt{to{opacity:1}}
+@keyframes jz-tw{0%,100%{opacity:.85}50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){
+  .sky .line{animation:none;stroke-dashoffset:0}
+  .sky .pts circle{animation:none;opacity:1}
+  .sky .stars .tw,.sky .stars .tw2{animation:none}
+}
+.sky-m{top:0;height:96px}
+.sky-dt,.sky-db{display:none}
+@media(min-width:960px){
+  .sky-m{display:none}
+  .sky-dt{display:block;top:0;height:88px}
+  .sky-db{display:block;bottom:0;height:92px}
+}
+/* 휴대폰 — 황금부리 달을 키웠다(104 → 약 124px). 제목 위치는 그대로라 첫째 버튼 자리는 앞 판과 같다.
+   달은 오른쪽 여백까지 조금 나가고(첫 화면 밖은 잘린다), 첫째 줄 제목 오른쪽 빈자리에 놓인다. */
+@media(max-width:559px){
+  .hero.night .duck{width:var(--duck-w,120px);right:-14px;top:-12px}
+}
+@media(max-width:374px){.hero.night{--duck-w:112px}}
+@media(min-width:400px) and (max-width:559px){.hero.night{--duck-w:124px}}
+/* 매장 글 접기 — 휴대폰 너비에서만 */
+.more-btn{display:none}
+@media(max-width:719px){
+  .txt.folded .more-txt{display:none}
+  .txt.folded .more-btn{display:inline-flex}
+  .more-btn{font:inherit;font-size:14px;min-height:44px;margin-top:12px;padding:10px 22px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;align-items:center}
+  .more-btn[hidden]{display:none!important}
+}
