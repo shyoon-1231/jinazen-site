@@ -417,3 +417,11 @@ footer .biz a{color:inherit}
   .more-btn{font:inherit;font-size:14px;min-height:44px;margin-top:12px;padding:10px 22px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;align-items:center}
   .more-btn[hidden]{display:none!important}
 }
+
+/* ══ 2b-4 (2026-12-06) — 머리띠 로고 앞의 별 ══
+   별은 첫 화면 밤하늘의 별 · 사이트 아이콘(northstar.svg)과 같은 길을 그대로 쓴 SVG 다(그림 파일 추가 없음 · 모양 그대로).
+   로고 파일은 그대로이고 별은 따로 놓는다. 화면 읽기 도구에는 숨긴다(이름은 링크의 이름 · 로고가 읽힌다).
+   크기 14px — 로고(높이 26px) 안 「JINAZEN」 글자 줄(약 10.5px)보다 조금 크게, 로고 전체 높이(26px)는 넘지 않게.
+   별과 로고 사이 9px(로고 높이의 3분의 1쯤 · 링크 안 간격 12px 에서 3px 당김).
+   세로 자리는 「JINAZEN」 줄의 가운데에 맞췄다 — 그 줄은 로고 위쪽(그림의 12 ~ 88 / 188줄)이라 로고 가운데보다 약 6px 위다. */
+.brand-star{flex:none;width:14px;height:14px;fill:var(--ink);margin-right:-3px;transform:translateY(-6px)}
