@@ -287,3 +287,82 @@ footer .biz a{color:inherit}
   .store .photo{max-width:240px}
   .sec h3.sub-h{margin-top:44px}
 }
+
+/* ══ 2b-2 (2026-12-06) — 첫째 버튼이 첫 화면에 · 휴대폰 길이 줄이기. 글자 굵기 · 크기 · 색은 그대로. ══ */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 컴퓨터 너비의 쇼핑 놓임은 앞 판과 같다: 차 넷 → 잇는 글 → 황금부리 → 책 */
+.shopflow{display:flex;flex-direction:column}
+.shelf{display:contents}
+.shelf>li{list-style:none}
+.shopflow{--gap:24px}
+@media(min-width:720px){
+  .shopflow{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;max-width:880px;margin:36px auto 0}
+  .shelf>.tea{order:1}
+  .teanote{order:2;grid-column:1/-1}
+  .shelf>.gb{order:3;grid-column:1/-1}
+  .shelf>.bk-h{order:4;grid-column:1/-1}
+  .shelf>.book{order:5;grid-column:span 2;margin-top:36px}
+  .shelf>.bk-h .sub-h,.shelf>.gb .sub-h{margin-top:56px}
+  .shelf>.book+.book{margin-left:0}
+}
+@media(min-width:960px){.shopflow{max-width:none}.shelf>.gb .wide-img{max-width:880px}}
+/* 휴대폰 — 옆으로 넘기는 한 줄 */
+@media(max-width:719px){
+  .shopflow{margin-top:28px}
+  .shelf{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+    margin:0 -28px;padding:4px 28px 14px;scroll-padding-left:28px}
+  .shelf:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  .shelf>li{flex:0 0 62%;scroll-snap-align:start;min-width:0}
+  .shelf>.tea{padding:18px 14px 14px}
+  .shelf>.tea .img{margin-top:12px}
+  .shelf>.gb{flex-basis:78%;border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 14px 14px;text-align:center;display:flex;flex-direction:column}
+  .shelf>.gb .sub-h{margin-top:0;font-size:16px}
+  .shelf>.gb .sub{margin-top:10px;font-size:13.5px;line-height:1.7}
+  .shelf>.gb .wide-img{margin-top:auto;border-radius:8px}
+  .shelf>.gb .wide-img img{margin-top:0}
+  .shelf>.bk-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);flex:none}
+  .shelf>.book{flex-basis:78%;grid-template-columns:84px 1fr;gap:14px;padding:16px}
+  .teanote .sub{margin-top:18px}
+  .teanote .acts{margin-top:20px}
+  /* 세 단계 — 세 칸 한 줄 */
+  .grid.trio{grid-template-columns:repeat(3,1fr);gap:8px;max-width:none}
+  .grid.trio .tea{padding:16px 8px 14px}
+  .grid.trio .tea .hanja{font-size:26px}
+  .grid.trio .tea .name{margin-top:10px}
+  .grid.trio .tea .desc{margin-top:8px}
+  /* 「여기서 할 수 있는 것」 — 옆으로 넘기는 한 줄 네 칸 */
+  .grid.quad{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;max-width:none;margin:24px -28px 0;padding:4px 28px 14px;scroll-padding-left:28px}
+  .grid.quad .tea{flex:0 0 44%;scroll-snap-align:start;padding:16px 12px 14px}
+  .grid.quad .tea .hanja{font-size:26px}
+  .wide-only{display:none}
+  .store{gap:24px}
+  .store .photo{max-width:170px}
+  .sec{padding:56px 0}
+  #fortune .grid{gap:12px}
+  #fortune .tea{padding:22px 18px 18px}
+  #fortune .tea .acts{padding-top:16px}
+  /* 배우기 — 옆으로 넘기는 한 줄 세 칸 */
+  .grid.slim{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;max-width:none;margin:24px -28px 0;padding:4px 28px 14px;scroll-padding-left:28px}
+  .grid.slim .tea{flex:0 0 62%;scroll-snap-align:start;padding:18px 16px 16px}
+  .grid.slim .tea .name{margin-top:0}
+  .grid.slim .tea .desc{margin-top:6px}
+  .grid.slim .tea .role{margin-top:6px}
+  .faq summary{min-height:52px;padding:10px 0}
+  .faq{margin-top:28px}
+  .grid{margin-top:28px}
+  .sec .acts{margin-top:24px}
+}
+/* 첫 화면 카드 — 휴대폰 너비 */
+@media(max-width:559px){
+  /* 황금부리를 제목 첫 줄 옆에 작게(둥근 자리 약 108px). 제목은 두 줄 그대로 */
+  .hero .intro{position:relative;text-align:left}
+  .duck{position:absolute;right:0;top:0;width:104px;margin:0}
+  .hero h1{padding-top:78px}
+  .hero h1 span{display:block}
+  .hero .lede{margin-top:12px}
+  /* 「년 · 월 · 일」 이름표는 칸 안 글자로만 — 화면 읽기 도구가 읽는 이름은 남는다 */
+  .ymd .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ymd label{gap:0}
+  /* 「윤달」 은 음력을 골랐을 때만 — 양력일 때는 자리도 차지하지 않는다 */
+  .birth:has(input[name="calendarType"][value="양력"]:checked) .check{display:none}
+}
