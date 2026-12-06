@@ -104,18 +104,22 @@ html.jz-in .more .sheet a.acct .acct-in{display:inline}
 /* 🔴 2a-3 — 휴대폰 너비에서만: 첫째 버튼이 첫 화면에 가깝게 오도록 위 여백 → 황금부리 → 제목과 카드 사이 순서로 줄였다.
    황금부리는 160px 밑으로 내리지 않는다(대표 지시). 글자 굵기 · 크기 · 색 · 구역 사이 여백 · 컴퓨터 너비는 그대로다. */
 @media(max-width:559px){
-  .hero .wrap{padding-top:16px;gap:16px}
+  .hero .wrap{padding-top:16px;gap:16px;padding-bottom:48px}
   .duck{width:160px}
+  /* 2b — 카드 안쪽 여백도 함께 줄였다(26/22 → 18/18 · 줄 사이 18 → 12) */
+  .birth{padding:18px 18px;gap:12px}
 }
 @media(min-width:960px){
-  .hero .wrap{grid-template-columns:1fr 400px;align-items:center;gap:56px;padding-top:96px;padding-bottom:104px}
+  .hero .wrap{grid-template-columns:1fr 400px;align-items:center;gap:56px;padding-top:88px;padding-bottom:92px}
   .hero .intro{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:40px;text-align:left}
   .duck{width:260px;margin:0}
   .birth{padding:34px 32px}
 }
 
 /* ── 구역 공통 — 지금 메인의 section.pad · .teas 값 ── */
-.sec{padding:104px 0}
+/* 🔴 2b — 구역 위아래 여백: 휴대폰 60px · 컴퓨터 92px (대표 지적 「구역 사이가 넓어 계속 내려야 한다」 · 앞 판은 104px) */
+.sec{padding:60px 0}
+@media(min-width:960px){.sec{padding:92px 0}}
 .sec.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sec.center{text-align:center}
 .sec h2{font-weight:500;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em;line-height:1.28}
@@ -123,7 +127,7 @@ html.jz-in .more .sheet a.acct .acct-in{display:inline}
 .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:24px}
 
 /* ── 카드 — 지금 메인의 .tea 값(테두리 · 둥글기 14 · 이름 16px 700 · 설명 13.5px) ── */
-.grid{margin:48px auto 0;display:grid;gap:24px;max-width:880px}
+.grid{margin:36px auto 0;display:grid;gap:24px;max-width:880px}
 .sec>.wrap>.grid:first-child{margin-top:0}
 .tea{border:1px solid var(--line);border-radius:14px;padding:26px 18px 22px;background:#fff;text-align:center;display:flex;flex-direction:column;min-width:0}
 .sec.alt .tea{background:var(--ivory)}
@@ -165,7 +169,8 @@ footer .biz a{color:inherit}
 @media(min-width:960px){.tab{display:none}}
 
 /* ── /business/ — 지금 메인의 .store · .three · .feature · .hero · .contact 값 ── */
-.b-hero{background:var(--ink);color:#fff;padding:104px 0}
+.b-hero{background:var(--ink);color:#fff;padding:60px 0}
+@media(min-width:960px){.b-hero{padding:92px 0}}
 .b-hero .wrap>div{max-width:620px}
 .b-hero h1{font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.28;letter-spacing:-.03em}
 .b-hero p{margin-top:18px;color:rgba(255,255,255,.72);font-size:15.5px}
@@ -203,3 +208,82 @@ footer .biz a{color:inherit}
 .contact a{display:block;width:max-content;font-weight:500;font-size:20px;margin-top:10px;letter-spacing:-.01em;min-height:44px}
 .contact a:hover{color:var(--gold-ink)}
 .contact .meta{margin-top:22px;font-size:13px;color:var(--ink-soft);line-height:1.9}
+
+/* ══ 2b (2026-12-06) — 상담 · 쇼핑 · 배우기 · 이야기 · 매장 · 자주 묻는 질문 · /story/ ══
+   글자 값은 위와 같은 한 벌(지금 메인의 값)이다. 새 색 없음. */
+.sec .eyebrow{margin-bottom:14px}
+.sec h3.sub-h{font-weight:700;font-size:20px;letter-spacing:-.02em;margin-top:56px}
+.sec .acts{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sec.left .acts{justify-content:flex-start}
+.btn.off{border-color:var(--line);color:var(--ink-soft);cursor:default;background:transparent}
+.btn.off:hover{background:transparent;color:var(--ink-soft)}
+.tea .img{margin-top:18px;border-radius:8px;overflow:hidden;background:var(--paper-2)}
+.tea .img img{width:100%;height:auto}
+.tea .name small{display:block;font-weight:400;font-size:11.5px;letter-spacing:.12em;color:var(--ink-soft);margin-top:2px}
+.tea .role{margin-top:10px;font-size:13.5px;color:var(--ink-soft)}
+.tea.person{max-width:360px;margin:0 auto}
+.grid.one{max-width:360px}
+.wide-img{margin:36px auto 0;max-width:880px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper-2)}
+.wide-img img{width:100%}
+.books{margin:36px auto 0;display:grid;gap:24px;max-width:880px}
+.book{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;text-align:left;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.sec.alt .book{background:var(--ivory)}
+.book .cover{border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.book .name{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.book .desc{margin-top:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+.book .btn{margin-top:14px;min-height:44px;padding:10px 20px}
+@media(min-width:720px){.books{grid-template-columns:1fr 1fr}}
+/* 매장 */
+.store{display:grid;gap:32px;align-items:start;text-align:left}
+.store .photo{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper-2);max-width:420px;margin:0 auto;width:100%}
+.store h2{text-align:left}
+.store .txt p{margin-top:18px;color:var(--ink-soft);font-size:15.5px;max-width:520px}
+.place{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+.sec.alt .place{background:var(--ivory)}
+.place .name{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.place ul{margin-top:10px;display:grid;gap:4px;font-size:14px;color:var(--ink-soft)}
+.place .acts{margin-top:18px;justify-content:flex-start}
+.place .btn{min-height:48px}
+@media(min-width:960px){.store{grid-template-columns:420px 1fr;gap:64px}.store .photo{margin:0}}
+/* 자주 묻는 질문 */
+.faq{max-width:760px;margin:36px auto 0;text-align:left;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:300;font-size:22px;line-height:1;color:var(--ink-soft);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 0 20px;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.faq p a{text-decoration:underline;text-underline-offset:3px}
+/* /story/ — 지금 메인의 .usp · .artist 값 */
+.usp{background:var(--ink);color:#fff;text-align:center;padding:60px 0}
+@media(min-width:960px){.usp{padding:92px 0}}
+.usp h1{font-weight:500;font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;line-height:1.35}
+.usp h1 b{font-weight:800;color:var(--gold)}
+.usp p{margin:18px auto 0;max-width:760px;color:rgba(255,255,255,.75);font-size:15.5px}
+.artist .wrap{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
+.artist .portrait{border-radius:14px;overflow:hidden;background:#e9e8e3;max-width:420px}
+.artist .portrait img{width:100%}
+.artist .eyebrow{margin-bottom:12px}
+.artist h2{font-weight:700;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em;line-height:1.25}
+.artist h2 small{font-size:max(.38em,12px);font-weight:500;letter-spacing:.1em;color:var(--ink-soft);margin-left:12px;vertical-align:middle}
+.artist .quote{margin-top:20px;font-size:clamp(17px,1.8vw,20px);font-weight:500;letter-spacing:-.01em;line-height:1.7}
+.artist .journey{margin-top:18px;font-size:15.5px;line-height:2;color:var(--ink)}
+.chapters{margin-top:28px;border-top:1px solid var(--line)}
+.ch{display:grid;grid-template-columns:1fr;gap:6px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ch .k{font-size:12px;letter-spacing:.14em;color:var(--gold-ink);font-weight:600;padding-top:4px}
+.ch h3{font-size:16.5px;font-weight:700;letter-spacing:-.02em}
+.ch p{margin-top:6px;font-size:14.5px;color:var(--ink-soft)}
+.facts{margin-top:22px;display:grid;gap:8px;font-size:14px}
+.facts li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:12px;vertical-align:middle}
+.thread{margin-top:26px;padding:18px 22px;border-left:2px solid var(--gold);font-size:14px;background:#fff;border-radius:0 10px 10px 0}
+.thread b{font-weight:700}
+@media(min-width:960px){.artist .wrap{grid-template-columns:.8fr 1.2fr;gap:64px}.ch{grid-template-columns:92px 1fr;gap:18px}}
+.wide-img.tall{max-width:520px}
+.sub-h.mid{text-align:center}
+/* 2b — 휴대폰에서 세로 길이 줄이기: 두 칸 카드는 안쪽 여백을 줄이고, 세로로 긴 매장 사진은 너비를 줄인다 */
+@media(max-width:719px){
+  .grid.half .tea{padding:18px 12px 16px}
+  .grid.half .tea .hanja{font-size:28px}
+  .store .photo{max-width:240px}
+  .sec h3.sub-h{margin-top:44px}
+}
