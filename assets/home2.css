@@ -318,14 +318,15 @@ footer .biz a{color:inherit}
   .r-gb{margin-top:20px}
   .teanote .sub{margin-top:18px}
   .teanote .acts{margin-top:20px}
-  /* 세 단계 — 세 칸 한 줄 */
-  /* 2b-5 — 제목 셋이 한 줄 · 설명 줄 수 차이가 한 줄 안이 되게 칸을 넓혔다(글자 크기는 그대로 16 · 13.5px): 양옆 여백으로 16px 씩 나가고(좌우 여백 28 → 12px) 칸 사이 6px · 칸 안 좌우 여백 8 → 4px */
-  .grid.trio{grid-template-columns:repeat(3,1fr);gap:6px;max-width:none;margin-left:-16px;margin-right:-16px}
-  .grid.trio .tea{padding:16px 4px 14px}
-  .grid.trio .tea .name{white-space:nowrap}
-  .grid.trio .tea .hanja{font-size:26px}
-  .grid.trio .tea .name{margin-top:10px}
-  .grid.trio .tea .desc{margin-top:8px}
+  /* 2b-6 — 휴대폰에서 세 단계는 세로 목록이다(대표결정 71번): 줄마다 번호(왼쪽) · 제목과 설명(오른쪽).
+     2b-5 의 「세 칸 한 줄」 맞춤(양옆 16px 넓힘 · 칸 안 여백 4px · 제목 줄바꿈 막기)은 걷어냈다 — 좌우 여백은 다른 구역과 같은 28px.
+     제목 · 설명 글자는 다른 구역 카드와 같은 값(16px 700 · 13.5px). 한 상자 안에 세 줄을 가는 선으로 나눈다. */
+  .grid.trio{display:block;max-width:none;margin:28px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--ivory);overflow:hidden}
+  .grid.trio .tea{display:grid;grid-template-columns:30px 1fr;column-gap:14px;align-items:center;text-align:left;border:0;border-radius:0;background:transparent;padding:9px 16px}
+  .grid.trio .tea+.tea{border-top:1px solid var(--line)}
+  .grid.trio .tea .hanja{grid-row:1/3;font-size:24px;text-align:center}
+  .grid.trio .tea .name{margin-top:0}
+  .grid.trio .tea .desc{margin-top:0}
   /* 「여기서 할 수 있는 것」 — 옆으로 넘기는 한 줄 네 칸 */
   .grid.quad{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;max-width:none;margin:24px -28px 0;padding:4px 28px 14px;scroll-padding-left:28px}
   .grid.quad .tea{flex:0 0 44%;scroll-snap-align:start;padding:16px 12px 14px}
