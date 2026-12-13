@@ -185,6 +185,8 @@ var f=s.form,m="생년월일을 골라 주세요.";if(f)[].forEach.call(f.queryS
 
 <!-- ══ 운세 보기 ══
      🔴 카드는 **운영에서 로그인 없이 입력 화면이 실제로 열리는 것만**(2026-12-06 확인): 운명수(/report/house) · 1년 운세(/report/year) · 운세그래프(/report/new).
+     🔴 TASK-SITE-3 (2026-12-13 · 대표결정 §170) — 서비스 단추는 마법사의 집을 거치지 않고 그 서비스로 바로: 운명수 → /report/num(마법사의 집 첫 화면에서
+        생년월일 칸이 빠졌다 · DESIGN-4) · 1년 운세 /report/year 그대로. 「운세 서비스 둘러보기」(전체 보기)는 /report/house#rooms 그대로.
         동전점 · 묶음은 여는 주소가 없어 카드를 만들지 않았다.
      🔴 이름 · 설명은 구성안과 지금 화면의 글이다(새로 짓지 않음). 금액은 화면 파일에 적지 않는다.
      🔴 값은 창구가 있는 운세그래프만 assets/price.js 가 열릴 때 읽어 얹는다(/report/api/price). 못 읽으면 값 자리만 빈다. 1년 운세는 읽을 창구가 없어 값 없이 낸다. -->
@@ -195,7 +197,7 @@ var f=s.form,m="생년월일을 골라 주세요.";if(f)[].forEach.call(f.queryS
 <article class="tea" data-product="num">
 <h3 class="name">운명수<span class="tag">무료</span></h3>
 <p class="desc">생년월일로 나의 숫자</p>
-<div class="acts"><a class="btn fill wide" href="https://jinazen.com/report/house">나의 숫자 보기</a></div>
+<div class="acts"><a class="btn fill wide" href="https://jinazen.com/report/num">나의 숫자 보기</a></div>
 </article>
 <article class="tea" data-product="year">
 <h3 class="name">1년 운세</h3>
