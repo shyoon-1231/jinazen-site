@@ -84,6 +84,8 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="../assets/img/northstar.svg">
 <link rel="stylesheet" href="../assets/style.css">
+<!-- 🔴 TASK-SITE-4 — 「마법사의 집」 칸 하나의 모양(네 언어 같은 파일 · style.css 그대로) -->
+<link rel="stylesheet" href="../assets/house7.css">
 <!-- 🔴 SITE-43 — 배너 ① 사진(CSS 배경)이 LCP 다. 스타일시트를 다 읽은 뒤에야 발견되므로 미리 받는다. ②③ 그림은 lazy. -->
 <link rel="preload" as="image" href="../assets/img/philo_photo.jpg" fetchpriority="high">
 <script src="../assets/banner.js" defer></script>
@@ -347,34 +349,37 @@
         🔴 셋 다 「예시입니다 · 실제 인물이 아닙니다」 띠와 **「샘플 고객」 표시가 보인다** — 실제 손님 **0**.
         ⚠ `jinazen-web` 저장소는 건드리지 않았다. 공개 주소를 브라우저로 본 것뿐이다.
      ⚠ `alt` 는 **화면에 그려진 글자**로 적었다(예시 띠 · 표 이름). 새 문장을 짓지 않으려는 것이다. -->
-<section class="pad alt report teas" id="report"><div class="wrap">
-<h2>个人版 <b>运势图</b></h2>
-<p>1年运势图 · 总运势图 · 紫微斗数 · 命运数 · 塔罗命运数 · 解梦 · 硬币占卜 —— 来看看七种运势服务吧。</p>
-<!-- 🔴 **한국어 서비스 안내** (SITE-52 §0 ⑫ · 소유자 확정 2026-09-25) — 목적지 `/report/` 는 한국어다.
-     ⚠ zh 는 **그 쪽 배너 ② 의 글자 그대로**이고, en·ja 는 배너 ② 에 그 줄이 **없어** 새로 옮긴 **번역 초안**이다.
-     초안 · 소유자 확인 — 원문: 「한국어 서비스입니다 · 카카오 계정이 필요합니다」 -->
-<p class="uinote">本服务为韩语服务 · 需要 Kakao 账号</p>
-<!-- 🔴 **가격 · 구매하기를 카드 셋 위에** (SITE-57 §1 · 소유자 확정 2026-09-25) — ko 판 주석 참조(판정 · 두 가격).
-     초안 · 소유자 확인 — 원문: 「전문가용 앱(99,000원)이 다루는 사주명반·자미두수·타로운명수를, 내 것 하나만 9,900원에.」 ·
-     「한 번 결제하면 계속 다시 봅니다. 구독이 아닙니다.」 · 「9,900원 구매하기」
-     ⚠ 잔글씨는 **종전 번역 그대로** 카드 아래에서 위로 옮겼다 — ko 문안이 「볼 수 있습니다」 → 「봅니다」로
-        바뀐 것뿐이라 뜻이 같다. 설명 한 줄은 배너 ② 둘째 줄의 번역으로 바꿨다(ko 와 같다).
-        ~~只需出生年月日，即可查看四柱命盘、紫微斗数与塔罗命运数，并以专属于您的运势图读解人生的流向。~~
-     ⚠ 「99,000」은 글자다(Play 결제) · 가격 칸은 빈 칸이다(창구). -->
-<!-- 🔴 **창구를 못 읽으면 이 문장을 통째로 숨긴다** (SITE-58 §1 · 소유자 확정 2026-09-25)
-     ~~SITE-57 — 못 읽으면 문장 안 가격 자리만 빈 칸~~ → 「…내 것 하나만 ␣␣␣에.」가 손님에게 보였다.
-     🔴 기본 숨김(`data-price-when` · CSS `display:none`) → 가격이 채워지면 보인다. 스크립트가 꺼져도 숨는다.
-     🔴 판정 — 나타날 때 아래가 한 줄 밀린다. **자리를 잡아 두지 않았다**: 잡아 두면 못 읽을 때 빈 줄이 남는다(빈 칸을 보이지 않는다는 확정과 어긋난다).
-        이 섹션은 첫 화면 밖이고, 손님이 이미 아래를 보고 있으면 브라우저 스크롤 고정이 보던 자리를 지킨다(실측 · TASK 기록).
-     🔴 **할인 딱지 칸을 뺐다 — 이 쪽과 배너 ② 둘** (SITE-58 · 소유자 확정) — 딱지 글자는 관리 화면의 한국어뿐이다. 딱지는 ko 쪽에만 선다. -->
-<p class="fine">付款一次后，即可持续重复查看。这不是订阅。</p>
-<p class="acts"><a class="cta fill buy" href="https://jinazen.com/report/house#rooms">浏览运势服务</a></p>
-<div class="grid">
-<div class="tea"><div class="name">四柱命盘</div><div class="img"><picture><source srcset="../assets/img/site_07_sample_saju.webp" type="image/webp"><img src="../assets/img/site_07_sample_saju.png" alt="示例画面 — 四柱命盘。顶部有「这是示例 · 并非真实人物」的提示条与「样本客户」标示，下方是原局表与五行·用神摘要" width="1000" height="1000" loading="lazy" decoding="async"></picture></div></div>
-<div class="tea"><div class="name">紫微斗数</div><div class="img"><picture><source srcset="../assets/img/site_08_sample_ziwei.webp" type="image/webp"><img src="../assets/img/site_08_sample_ziwei.png" alt="示例画面 — 紫微斗数。顶部有「这是示例 · 并非真实人物」的提示条与「样本客户」标示，下方是十二宫命盘" width="1000" height="1000" loading="lazy" decoding="async"></picture></div></div>
-<div class="tea"><div class="name">塔罗命运数</div><div class="img"><picture><source srcset="../assets/img/site_09_sample_tarot.webp" type="image/webp"><img src="../assets/img/site_09_sample_tarot.png" alt="示例画面 — 塔罗命运数。顶部有「这是示例 · 并非真实人物」的提示条与「样本客户」标示，下方是三张牌" width="1000" height="1000" loading="lazy" decoding="async"></picture></div></div>
+<!-- ══ 🔴 TASK-SITE-4 (2026-12-16 · 시안 ⑭ · 대표결정 §185 · §188) — 이 구역을 한국어 첫 화면과 **같은 칸**으로 바꿨다 ══
+     「마법사의 집 — 나를 읽는 일곱 가지 방법」: 운세그래프 둘(+ 자미두수 꺼 둠) · 무료 넷 · 전체 보기. 모양은 assets/house7.css 하나.
+     🔴 서비스 이름은 PREP-1221 에서 이미 쓴 이름 그대로 · 한 줄 설명 · 머리 글은 **번역 초안(소유자 확인)** — 원문은 ko 판 카드 글.
+     🔴 「한국어 서비스입니다 · 카카오 계정이 필요합니다」 줄은 종전 글자 그대로 머리 아래로 옮김.
+     🔴 값(가격) 0 · 자미두수 카드는 「H7-ZIWEI-OFF」 주석 안(켜는 법도 거기).
+     걷은 것(시안 ⑭ 에 없음 · ko 판과 같게): ~~「Personal Fortune Graph」 제목 · 일곱 서비스 한 줄 · 「한 번 결제하면 …」 잔글씨 ·
+       「전체 보기」 단추 · 예시 화면 그림 셋(사주명반 · 자미두수 · 타로운명수) · 「1년 운세 예시 보기」 단추~~
+       ⚠ 걷은 줄의 이력 주석(SITE-52 · 57 · 58)은 git 이력에 있다. 그림 파일(site_07 ~ 09)은 지우지 않았다.
+     🔴 section 의 `report teas` 이름표를 뗐다 — style.css 의 `.report p` · `.teas` 규칙이 이 칸 글자를 덮지 않게(id 는 그대로). -->
+<section class="pad alt" id="report"><div class="wrap">
+<div class="h7" data-h7-house>
+<div class="h7-head"><p class="h7-eyebrow" lang="en">MAGICIAN&#x27;S HOUSE</p><h2 class="h7-title">魔法师之家</h2><p class="h7-sub" data-h7-sub data-h7-sub7="读懂自己的七种方法">读懂自己的六种方法</p><p class="h7-note uinote">本服务为韩语服务 · 需要 Kakao 账号</p></div>
+<div class="h7-group" data-h7-group="graph"><div class="h7-ghead"><h3 class="h7-gname">运势图</h3><span class="h7-gside">用自己的四柱深入了解</span></div>
+<div class="h7-graph">
+<a class="h7-paid" href="https://jinazen.com/report/year" data-h7="year"><span class="h7-ico" aria-hidden="true"><svg viewBox="0 0 44 44" focusable="false"><path d="M8 30l8-9 6 5 12-14"/><path d="M8 37h28"/></svg></span><span class="h7-text"><span class="h7-name">1年运势图</span><span class="h7-desc">所选年份的走势与十二个月</span></span><span class="h7-go" aria-hidden="true">查看 ›</span></a>
+<a class="h7-paid" href="https://jinazen.com/report/total" data-h7="total"><span class="h7-ico" aria-hidden="true"><svg viewBox="0 0 44 44" focusable="false"><path d="M8 29c5-10 10-10 14-1s9 6 14-8"/><circle cx="21" cy="27" r="3" class="h7-dot"/><path d="M8 37h28"/></svg></span><span class="h7-text"><span class="h7-name">总运势图</span><span class="h7-desc">与生俱来的走势与人生总运</span></span><span class="h7-go" aria-hidden="true">查看 ›</span></a>
+<!-- 🔴 H7-ZIWEI-OFF 시작 — 자미두수 카드는 만들어 두고 꺼 둔다(대표결정 §188 · 대표가 자미두수 「공개」 를 잠시 끔 ·
+     홈페이지는 공개 여부를 못 읽는다). 켜는 법: ① 이 주석의 시작 줄과 「H7-ZIWEI-OFF 끝」 줄을 지운다(가운데 <a> 한 줄만 남는다)
+     ② 위 작은 제목을 data-h7-sub7 의 글로 바꾼다(여섯 → 일곱). 네 언어 파일(index.html · en · ja · zh) 모두 같은 두 걸음.
+<a class="h7-paid" href="https://jinazen.com/report/ziwei" data-h7="ziwei"><span class="h7-ico" aria-hidden="true"><svg viewBox="0 0 44 44" focusable="false"><rect x="9" y="9" width="26" height="26" rx="1"/><path class="h7-fill" d="M22 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><span class="h7-text"><span class="h7-name">紫微斗数</span><span class="h7-desc">以星辰的位置解读自己</span></span><span class="h7-go" aria-hidden="true">查看 ›</span></a>
+     H7-ZIWEI-OFF 끝 -->
+</div></div>
+<div class="h7-group" data-h7-group="free"><div class="h7-ghead"><h3 class="h7-gname">免费轻松看</h3><span class="h7-gside">现在就能看</span></div>
+<div class="h7-free">
+<a class="h7-fcard" href="https://jinazen.com/report/tarot" data-h7="tarot"><span class="h7-pic h7-pic-tarot" aria-hidden="true"><img src="../assets/img/tarot/tarot_major_17.svg" alt="" width="45" height="72" loading="lazy" decoding="async"><img src="../assets/img/tarot/tarot_major_07.svg" alt="" width="45" height="72" loading="lazy" decoding="async"><img src="../assets/img/tarot/tarot_major_19.svg" alt="" width="45" height="72" loading="lazy" decoding="async"></span><span class="h7-fhead"><span class="h7-name">塔罗命运数</span><span class="h7-tag">免费</span></span><span class="h7-desc">由生日选出的三张牌</span></a>
+<a class="h7-fcard" href="https://jinazen.com/report/coin" data-h7="coin"><span class="h7-pic" aria-hidden="true"><svg class="h7-coin" viewBox="0 0 40 40" focusable="false"><circle class="y" cx="20" cy="20" r="18"/><circle class="r" cx="20" cy="20" r="14"/><text x="20" y="26">陽</text></svg><svg class="h7-coin" viewBox="0 0 40 40" focusable="false"><circle class="n" cx="20" cy="20" r="18"/><circle class="r" cx="20" cy="20" r="14"/><text x="20" y="26">陰</text></svg><svg class="h7-coin" viewBox="0 0 40 40" focusable="false"><circle class="y" cx="20" cy="20" r="18"/><circle class="r" cx="20" cy="20" r="14"/><text x="20" y="26">陽</text></svg></span><span class="h7-fhead"><span class="h7-name">硬币占卜</span><span class="h7-tag">免费</span></span><span class="h7-desc">照一照眼下的一个烦恼</span></a>
+<a class="h7-fcard" href="https://jinazen.com/report/dream" data-h7="dream"><span class="h7-pic" aria-hidden="true"><svg class="h7-dream" viewBox="0 0 160 90" focusable="false"><path class="h7-moon" d="M104 14a24 24 0 1 0 20 38a19 19 0 1 1-20-38z"/><path class="h7-star" d="M52 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="h7-star" d="M70 42l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path class="h7-star" d="M126 60l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path class="h7-wave" d="M22 72c12-10 24-10 36 0s24 10 36 0 24-10 36 0"/></svg></span><span class="h7-fhead"><span class="h7-name">解梦</span><span class="h7-tag">免费</span></span><span class="h7-desc">解读昨晚的梦</span></a>
+<a class="h7-fcard" href="https://jinazen.com/report/num" data-h7="num"><span class="h7-pic" aria-hidden="true"><span class="h7-ball">3</span><span class="h7-ball">7</span><span class="h7-ball">9</span></span><span class="h7-fhead"><span class="h7-name">命运数</span><span class="h7-tag">免费</span></span><span class="h7-desc">从生日看我的数字</span></a>
+</div></div>
+<p class="h7-all"><a href="https://jinazen.com/report/house" data-h7="house">查看魔法师之家全部服务 ›</a></p>
 </div>
-<p class="acts"><a class="cta" href="https://jinazen.com/report/year/sample">查看1年运势示例</a></p>
 </div></section>
 
 <!-- ── 6 전문가 앱 (SITE-40) — 🔴 web_report `test_app_cta` 가 **한국어 쪽** 글자를 대조한다. 이 쪽은 그 대조 대상이 아니다.
@@ -581,7 +586,7 @@
 <div class="credits">
 <div class="cr"><b lang="ko">기획</b><span lang="ko">명상아티스트 김진아</span><b>策划</b><span>冥想艺术家 Jina Kim</span></div>
 <div class="cr"><b lang="ko">개발</b><span lang="ko">尹淡(윤담)</span><b>开发</b><span>Yoondam</span></div>
-<div class="cr"><b lang="ko">감수</b><span lang="ko">압구정도사 진용</span><b>监修</b><span>Jinyong</span></div>
+<div class="cr"><b lang="ko">감수</b><span lang="ko">운명마법사 진용</span><b>监修</b><span>命运魔法师 Jinyong</span></div>
 </div>
 <!-- 🔴 사업자 정보는 사업자등록증·통신판매업신고증과 글자 단위로 맞춘다. 네 언어 쪽 모두 **한국어 원문 그대로** 둔다. -->
 <div class="biz" lang="ko">

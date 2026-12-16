@@ -1,0 +1,101 @@
+/* 마법사의 집 — 나를 읽는 일곱 가지 방법 (TASK-SITE-4 · 2026-12-16 · 시안 ⑭ · 대표결정 §185 · §188)
+
+   네 언어 첫 화면(ko · en · ja · zh)의 한 칸만 이 파일이 그린다. 🔴 style.css · home2.css 는 고치지 않는다 —
+   그래서 모든 규칙이 `.h7` 안쪽이고, 접두사 `h7-` 를 쓴다(두 파일의 `.tea` · `.report p` · `.sec h2` 와 안 부딪친다).
+
+   🔴 색 · 크기는 지금 값만 쓴다:
+      · 글꼴 · 먹 · 보조 글자 · 선 — 그 쪽 페이지의 토큰(`--f` · `--ink` · `--ink-soft` · `--line`)
+      · 먹색 카드 · 노랑 · 금빛 바탕 · 물빛 — 웹 「마법사의 집」 카드(jinazen-web design_system)와 같은 값을 이 칸 안에서만
+        변수로 둔다(en · ja · zh 의 style.css 에는 그 토큰이 없다).
+   🔴 값(가격) 칸은 없다 — 홈페이지는 관리 화면 값을 읽지 못한다.
+   경계 폭은 한국어 첫 화면(home2.css)과 같다 — 720px(무료 넷 한 줄) · 960px(운세그래프 한 줄 · 머리 가운데). */
+
+.h7{--h7-night:#111111;--h7-on-night:#F6F3EC;--h7-burri:#F5C518;--h7-gold:#B08A3E;--h7-gold-soft:#EFE6D2;
+  --h7-gold-ink:#8A6A2B;--h7-water:#1F3A5F;--h7-card:#FFFFFF;
+  text-align:left;max-width:1004px;margin:0 auto}
+.h7 *{box-sizing:border-box}
+
+/* 머리 — MAGICIAN'S HOUSE · 마법사의 집 · 나를 읽는 … 가지 방법 */
+.h7 .h7-head{margin:0 0 32px}
+.h7 .h7-eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--h7-gold-ink);line-height:1.6}
+.h7 .h7-title{margin:6px 0 0;font-size:clamp(28px,3.2vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.3;color:var(--ink)}
+.h7 .h7-sub{margin:8px 0 0;max-width:none;font-size:15.5px;line-height:1.6;color:var(--ink-soft)}
+.h7 .h7-note{margin:10px 0 0;max-width:none;font-size:13px;line-height:1.6;color:var(--ink-soft)}
+
+/* 묶음 머리 — 이름 · 곁글 */
+.h7 .h7-group+.h7-group{margin-top:36px}
+.h7 .h7-ghead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px}
+.h7 .h7-gname{margin:0;font-size:17px;font-weight:700;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+.h7 .h7-gside{font-size:13px;line-height:1.5;color:var(--ink-soft)}
+
+/* 운세그래프 — 먹색 카드(폰: 한 줄씩 · 컴퓨터: 한 줄에 나란히) */
+.h7 .h7-graph{display:grid;gap:12px}
+.h7 .h7-paid{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:44px;
+  padding:18px;border-radius:20px;background:var(--h7-night);color:var(--h7-on-night);text-decoration:none}
+.h7 .h7-ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;
+  background:rgba(246,243,236,.08);color:var(--h7-burri)}
+.h7 .h7-ico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.h7 .h7-ico .h7-dot{fill:var(--h7-on-night);stroke:none}
+.h7 .h7-ico .h7-fill{fill:currentColor;stroke:none}
+.h7 .h7-text{display:grid;gap:2px;min-width:0}
+.h7 .h7-paid .h7-name{font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--h7-on-night)}
+.h7 .h7-paid .h7-desc{font-size:14px;line-height:1.5;color:var(--h7-on-night);opacity:.86}
+.h7 .h7-go{font-size:14px;font-weight:700;line-height:1.5;color:var(--h7-burri);white-space:nowrap}
+
+/* 무료로 가볍게 — 흰 카드(폰: 두 칸 · 넓으면 넷 한 줄) */
+.h7 .h7-free{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.h7 .h7-fcard{display:grid;align-content:start;gap:8px;min-width:0;min-height:44px;padding:14px;border-radius:20px;
+  border:1px solid var(--line);background:var(--h7-card);color:var(--ink);text-decoration:none}
+.h7 .h7-pic{display:flex;align-items:center;justify-content:center;gap:6px;height:92px;overflow:hidden;border-radius:12px;
+  background:var(--h7-gold-soft)}
+.h7 .h7-fhead{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.h7 .h7-fcard .h7-name{font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.h7 .h7-tag{font-size:13px;font-weight:700;line-height:1.5;color:var(--h7-gold-ink);white-space:nowrap}
+.h7 .h7-fcard .h7-desc{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+
+/* 그림 — 타로(진아젠 자체 카드 셋) · 동전 · 달과 물결 · 숫자 동그라미. 모두 꾸밈(aria-hidden) */
+.h7 .h7-pic-tarot{gap:0}
+.h7 .h7-pic-tarot img{width:auto;height:72px;flex:none}
+.h7 .h7-pic-tarot img:first-child{transform:rotate(-8deg);margin-right:-6px}
+.h7 .h7-pic-tarot img:last-child{transform:rotate(8deg);margin-left:-6px}
+.h7 .h7-pic-tarot img:nth-child(2){position:relative;z-index:1}
+.h7 .h7-coin{width:38px;height:38px;flex:none}
+.h7 .h7-coin .y{fill:var(--h7-burri);stroke:var(--h7-gold);stroke-width:2}
+.h7 .h7-coin .n{fill:var(--h7-night);stroke:var(--h7-gold);stroke-width:2}
+.h7 .h7-coin .r{fill:none;stroke:var(--h7-gold);stroke-width:1.2}
+.h7 .h7-coin text{font-size:17px;font-weight:800;text-anchor:middle;font-family:var(--f)}
+.h7 .h7-coin .y~text{fill:var(--h7-gold-ink)}
+.h7 .h7-coin .n~text{fill:var(--h7-gold-soft)}
+.h7 .h7-dream{width:100%;height:100%;max-width:150px}
+.h7 .h7-moon{fill:var(--h7-burri)}
+.h7 .h7-star{fill:var(--h7-gold)}
+.h7 .h7-wave{fill:none;stroke:var(--h7-water);stroke-width:4;stroke-linecap:round}
+.h7 .h7-ball{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:50%;
+  background:var(--h7-night);color:var(--h7-burri);font-family:"Noto Serif KR","AppleMyungjo",Georgia,serif;font-size:19px;font-weight:700;line-height:1}
+
+/* 전체 보기 */
+.h7 .h7-all{margin:28px 0 0;text-align:center;max-width:none;font-size:15.5px}
+.h7 .h7-all a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-weight:700;color:var(--h7-gold-ink);text-decoration:none}
+
+/* 누름 · 초점 */
+.h7 .h7-paid:focus-visible,.h7 .h7-fcard:focus-visible,.h7 .h7-all a:focus-visible{outline:2px solid var(--h7-gold);outline-offset:3px}
+@media(hover:hover){.h7 .h7-fcard:hover{border-color:var(--h7-gold)}.h7 .h7-paid:hover .h7-go,.h7 .h7-all a:hover{text-decoration:underline}}
+
+/* 아주 좁은 폰(360 이하) — 무료 카드 그림을 조금 줄인다 */
+@media(max-width:374px){.h7 .h7-fcard{padding:12px}.h7 .h7-pic-tarot img{height:62px}.h7 .h7-coin{width:32px;height:32px}
+  .h7 .h7-ball{width:32px;height:32px;font-size:17px}}
+
+@media(min-width:720px){.h7 .h7-free{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 컴퓨터 — 머리 가운데 · 운세그래프 한 줄(꺼 둔 카드가 있어도 그 수만큼 나눈다) · 카드 안은 위에서 아래로 */
+@media(min-width:960px){
+  .h7 .h7-head{text-align:center;margin-bottom:44px}
+  .h7 .h7-graph{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
+  .h7 .h7-paid{grid-template-columns:1fr;align-items:start;align-content:start;gap:10px;padding:24px}
+  .h7 .h7-paid .h7-ico{margin-bottom:12px}
+  .h7 .h7-paid .h7-name{font-size:21px}
+  .h7 .h7-paid .h7-desc{font-size:15px;margin-top:6px}
+  .h7 .h7-go{margin-top:6px}
+  .h7 .h7-free{gap:16px}
+  .h7 .h7-group+.h7-group{margin-top:48px}
+}

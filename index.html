@@ -84,6 +84,8 @@
 <!-- 🔴 TASK-SITE-2a (2026-12-06) — 새 메인은 새 모양 파일만 쓴다. style.css 는 다른 언어 · 처리방침 화면의 것이라 고치지 않는다. -->
 <link rel="stylesheet" href="assets/font/pretendard.css">
 <link rel="stylesheet" href="assets/home2.css">
+<!-- 🔴 TASK-SITE-4 — 「마법사의 집」 칸 하나의 모양(네 언어 같은 파일 · style.css · home2.css 그대로) -->
+<link rel="stylesheet" href="assets/house7.css">
 <!-- 🔴 TASK-SITE-2a — 옛 배너 셋(사진 미리 받기 · banner.js)을 걷었다. 첫 화면의 큰 그림은 황금부리 한 장이다. -->
 <link rel="preload" as="image" href="assets/img/burri_arms_up_640.webp" type="image/webp" fetchpriority="high">
 <!-- 🔴 **머리띠 첫 그림 — 지난번 답을 기억한다** (SITE-55 · 소유자 지적 2026-09-25)
@@ -183,36 +185,37 @@ var f=s.form,m="생년월일을 골라 주세요.";if(f)[].forEach.call(f.queryS
 </ol>
 </div></section>
 
-<!-- ══ 운세 보기 ══
-     🔴 카드는 **운영에서 로그인 없이 입력 화면이 실제로 열리는 것만**(2026-12-06 확인): 운명수(/report/house) · 1년 운세(/report/year) · 운세그래프(/report/new).
-     🔴 TASK-SITE-3 (2026-12-13 · 대표결정 §170) — 서비스 단추는 마법사의 집을 거치지 않고 그 서비스로 바로: 운명수 → /report/num(마법사의 집 첫 화면에서
-        생년월일 칸이 빠졌다 · DESIGN-4) · 1년 운세 /report/year 그대로. 「운세 서비스 둘러보기」(전체 보기)는 /report/house#rooms 그대로.
-        동전점 · 묶음은 여는 주소가 없어 카드를 만들지 않았다.
-     🔴 이름 · 설명은 구성안과 지금 화면의 글이다(새로 짓지 않음). 금액은 화면 파일에 적지 않는다.
-     🔴 값은 창구가 있는 운세그래프만 assets/price.js 가 열릴 때 읽어 얹는다(/report/api/price). 못 읽으면 값 자리만 빈다. 1년 운세는 읽을 창구가 없어 값 없이 낸다. -->
+<!-- ══ 운세 보기 → 마법사의 집 — 나를 읽는 일곱 가지 방법 (TASK-SITE-4 · 2026-12-16 · 시안 ⑭ · 대표결정 §185 · §188) ══
+     🔴 카드 글은 웹 서비스 모음 카드 글(jinazen-web web_copy_ko_v1.json `svc_cards`)과 묶음 이름(`house.*`) 그대로 · 새로 짓지 않음.
+        「MAGICIAN'S HOUSE」 · 「보기 ›」 · 「마법사의 집 전체 보기 ›」 는 시안 ⑭ 의 글. 끝의 「 · 무료」 는 「무료」 딱지로 자리만 옮김(웹과 같음).
+     🔴 값(가격)은 적지 않는다 — 홈페이지는 관리 화면 값을 읽지 못한다. 주소는 SITE-3 규칙(운영 웹 절대 주소 · 그 서비스로 바로).
+     🔴 자미두수 카드는 꺼 둠(§188) — 아래 「H7-ZIWEI-OFF」 주석이 켜는 법을 갖고 있다. 꺼 둔 동안 작은 제목은 「여섯 가지」.
+     🔴 모양은 assets/house7.css 하나(style.css · home2.css 그대로). 그림은 단순한 SVG · 타로는 진아젠 자체 카드(docs/design/tarot_cards/v1) 셋.
+     걷은 것(시안 ⑭ 에 없음): ~~「운세 보기」 제목 · 「궁금한 것부터 골라 보세요.」 · 카드 셋(운명수 · 1년 운세 · 운세그래프) ·
+       「1년 운세 예시 보기」 단추 · 「매장에서 받은 종이의 QR로 다시 볼 수 있어요.」(자주 묻는 질문에 같은 답이 있다)~~
+     id="fortune" 은 그대로(위 메뉴 · 첫 화면 단추 · 아래 고정 메뉴 「운세」 가 여기로 온다). -->
 <section class="sec center" id="fortune"><div class="wrap">
-<h2>운세 보기</h2>
-<p class="sub">궁금한 것부터 골라 보세요.</p>
-<div class="grid c3">
-<article class="tea" data-product="num">
-<h3 class="name">운명수<span class="tag">무료</span></h3>
-<p class="desc">생년월일로 나의 숫자</p>
-<div class="acts"><a class="btn fill wide" href="https://jinazen.com/report/num">나의 숫자 보기</a></div>
-</article>
-<article class="tea" data-product="year">
-<h3 class="name">1년 운세</h3>
-<p class="desc">생년월일과 보고 싶은 해를 고르면, 매장 1년 운세 종이와 같은 내용으로 그 해의 흐름과 열두 달을 보여 드려요.</p>
-<div class="acts"><a class="btn fill wide" href="https://jinazen.com/report/year">보러 가기</a></div>
-</article>
-<article class="tea" data-product="graph">
-<h3 class="name">운세그래프</h3>
-<!-- 🔴 TASK-PREP-1221 (2026-12-12 · 대표결정 §141) — 옛 「개인용 운세그래프 9,900원」 구역을 서비스 일곱으로 잇는 글로 바꿨다: 구매 단추 → 서비스 모음(/report/house#rooms) · 예시 → 1년 운세 예시(/report/year/sample) · 가격 줄 뺌(새 가격 숫자 0) -->
-<p class="desc">1년 운세그래프 · 총운 운세그래프 · 자미두수 · 운명수 · 타로운명수 · 꿈해몽 · 동전점 — 일곱 가지 운세 서비스를 만나 보세요.</p>
-<div class="acts"><a class="btn fill wide" href="https://jinazen.com/report/house#rooms">운세 서비스 둘러보기</a>
-<a class="btn wide" href="https://jinazen.com/report/year/sample">1년 운세 예시 보기</a></div>
-</article>
+<div class="h7" data-h7-house>
+<div class="h7-head"><p class="h7-eyebrow" lang="en">MAGICIAN&#x27;S HOUSE</p><h2 class="h7-title">마법사의 집</h2><p class="h7-sub" data-h7-sub data-h7-sub7="나를 읽는 일곱 가지 방법">나를 읽는 여섯 가지 방법</p></div>
+<div class="h7-group" data-h7-group="graph"><div class="h7-ghead"><h3 class="h7-gname">운세그래프</h3><span class="h7-gside">내 사주로 깊이 보기</span></div>
+<div class="h7-graph">
+<a class="h7-paid" href="https://jinazen.com/report/year" data-h7="year"><span class="h7-ico" aria-hidden="true"><svg viewBox="0 0 44 44" focusable="false"><path d="M8 30l8-9 6 5 12-14"/><path d="M8 37h28"/></svg></span><span class="h7-text"><span class="h7-name">1년 운세그래프</span><span class="h7-desc">고른 해의 흐름과 열두 달</span></span><span class="h7-go" aria-hidden="true">보기 ›</span></a>
+<a class="h7-paid" href="https://jinazen.com/report/total" data-h7="total"><span class="h7-ico" aria-hidden="true"><svg viewBox="0 0 44 44" focusable="false"><path d="M8 29c5-10 10-10 14-1s9 6 14-8"/><circle cx="21" cy="27" r="3" class="h7-dot"/><path d="M8 37h28"/></svg></span><span class="h7-text"><span class="h7-name">총운 운세그래프</span><span class="h7-desc">타고난 흐름과 인생 총운</span></span><span class="h7-go" aria-hidden="true">보기 ›</span></a>
+<!-- 🔴 H7-ZIWEI-OFF 시작 — 자미두수 카드는 만들어 두고 꺼 둔다(대표결정 §188 · 대표가 자미두수 「공개」 를 잠시 끔 ·
+     홈페이지는 공개 여부를 못 읽는다). 켜는 법: ① 이 주석의 시작 줄과 「H7-ZIWEI-OFF 끝」 줄을 지운다(가운데 <a> 한 줄만 남는다)
+     ② 위 작은 제목을 data-h7-sub7 의 글로 바꾼다(여섯 → 일곱). 네 언어 파일(index.html · en · ja · zh) 모두 같은 두 걸음.
+<a class="h7-paid" href="https://jinazen.com/report/ziwei" data-h7="ziwei"><span class="h7-ico" aria-hidden="true"><svg viewBox="0 0 44 44" focusable="false"><rect x="9" y="9" width="26" height="26" rx="1"/><path class="h7-fill" d="M22 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><span class="h7-text"><span class="h7-name">자미두수</span><span class="h7-desc">별의 자리로 읽는 나</span></span><span class="h7-go" aria-hidden="true">보기 ›</span></a>
+     H7-ZIWEI-OFF 끝 -->
+</div></div>
+<div class="h7-group" data-h7-group="free"><div class="h7-ghead"><h3 class="h7-gname">무료로 가볍게</h3><span class="h7-gside">지금 바로 볼 수 있어요</span></div>
+<div class="h7-free">
+<a class="h7-fcard" href="https://jinazen.com/report/tarot" data-h7="tarot"><span class="h7-pic h7-pic-tarot" aria-hidden="true"><img src="assets/img/tarot/tarot_major_17.svg" alt="" width="45" height="72" loading="lazy" decoding="async"><img src="assets/img/tarot/tarot_major_07.svg" alt="" width="45" height="72" loading="lazy" decoding="async"><img src="assets/img/tarot/tarot_major_19.svg" alt="" width="45" height="72" loading="lazy" decoding="async"></span><span class="h7-fhead"><span class="h7-name">타로운명수</span><span class="h7-tag">무료</span></span><span class="h7-desc">생일이 고른 세 장의 카드</span></a>
+<a class="h7-fcard" href="https://jinazen.com/report/coin" data-h7="coin"><span class="h7-pic" aria-hidden="true"><svg class="h7-coin" viewBox="0 0 40 40" focusable="false"><circle class="y" cx="20" cy="20" r="18"/><circle class="r" cx="20" cy="20" r="14"/><text x="20" y="26">陽</text></svg><svg class="h7-coin" viewBox="0 0 40 40" focusable="false"><circle class="n" cx="20" cy="20" r="18"/><circle class="r" cx="20" cy="20" r="14"/><text x="20" y="26">陰</text></svg><svg class="h7-coin" viewBox="0 0 40 40" focusable="false"><circle class="y" cx="20" cy="20" r="18"/><circle class="r" cx="20" cy="20" r="14"/><text x="20" y="26">陽</text></svg></span><span class="h7-fhead"><span class="h7-name">동전점</span><span class="h7-tag">무료</span></span><span class="h7-desc">지금 고민 하나를 비춰 보기</span></a>
+<a class="h7-fcard" href="https://jinazen.com/report/dream" data-h7="dream"><span class="h7-pic" aria-hidden="true"><svg class="h7-dream" viewBox="0 0 160 90" focusable="false"><path class="h7-moon" d="M104 14a24 24 0 1 0 20 38a19 19 0 1 1-20-38z"/><path class="h7-star" d="M52 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="h7-star" d="M70 42l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path class="h7-star" d="M126 60l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path class="h7-wave" d="M22 72c12-10 24-10 36 0s24 10 36 0 24-10 36 0"/></svg></span><span class="h7-fhead"><span class="h7-name">꿈해몽</span><span class="h7-tag">무료</span></span><span class="h7-desc">간밤의 꿈을 풀어 보기</span></a>
+<a class="h7-fcard" href="https://jinazen.com/report/num" data-h7="num"><span class="h7-pic" aria-hidden="true"><span class="h7-ball">3</span><span class="h7-ball">7</span><span class="h7-ball">9</span></span><span class="h7-fhead"><span class="h7-name">운명수</span><span class="h7-tag">무료</span></span><span class="h7-desc">생일로 보는 나의 숫자</span></a>
+</div></div>
+<p class="h7-all"><a href="https://jinazen.com/report/house" data-h7="house">마법사의 집 전체 보기 ›</a></p>
 </div>
-<p class="note">매장에서 받은 종이의 QR로 다시 볼 수 있어요.</p>
 </div></section>
 
 <!-- ══ 2b (TASK-SITE-2b · 2026-12-06) — 글은 docs/content/web/site2b_문구_초안_20261206.md 글자 그대로(대표 확정). 날짜 · 정원 · 값은 적지 않는다. ══ -->
