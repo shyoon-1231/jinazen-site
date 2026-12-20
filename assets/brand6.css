@@ -49,6 +49,8 @@
 .gbk-n{grid-row:span 2;font-size:20px;font-weight:300;line-height:1.2}
 .gbk-list b{font-size:15px;font-weight:700;letter-spacing:-.02em}
 .gbk-list span:last-child{font-size:14px;color:var(--ink-soft);line-height:1.6}
+/* TASK-SITE-10 — 「진아젠에서는 …」 은 소개 문단 아래 한 줄로 따로 */
+.gbk-wish{margin-top:10px;font-size:15px;font-weight:600;color:var(--ink);line-height:1.7;max-width:560px}
 .gbk .acts,.jn .acts{justify-content:flex-start}
 @media(min-width:720px){
   .gbk-in{grid-template-columns:300px 1fr;gap:56px}
@@ -118,3 +120,22 @@
 .gbs-more[open]>summary{display:none}
 .gbs-more .gbs-grid{margin-top:0}
 @media(min-width:720px){.gbs-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+
+/* ── TASK-SITE-10 — /goldenbeak/ 「황금부리 이야기」 · 「친구들」 ── */
+.gbt-text{max-width:640px;margin-top:18px;text-align:left}
+.gbt-text p{font-size:16px;color:var(--ink);line-height:1.9}
+.gbt-text p+p{margin-top:14px}
+.gbf-list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:880px;text-align:left}
+.gbf-list li{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.gbf-pic{aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gbf-pic img{width:100%;height:100%;object-fit:contain;display:block}
+.gbf-pic.popo{background:#FBF5E1}
+/* 이오 삽화는 가로로 긴 한 장(720 × 287)이라 정사각 틀에 통째로 넣으면 달팽이가 아주 작다 —
+   파일은 그대로 두고, 틀 높이에 맞춰 놓은 뒤 왼쪽(달팽이)이 틀 가운데 오게 옮긴다(달팽이 가운데 ≈ 그림 높이의 0.39 → 0.5).
+   그러면 오른쪽 조롱박은 틀 밖(그림 높이의 1.07 부터)으로 나가 조각이 걸리지 않는다 */
+.gbf-pic.io{justify-content:flex-start}
+.gbf-pic.io img{width:auto;height:100%;max-width:none;object-fit:fill;margin-left:11%}
+.gbf-body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:4px}
+.gbf-body .name{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.gbf-body .desc{font-size:13.5px;color:var(--ink-soft);line-height:1.6;overflow-wrap:anywhere}
+@media(min-width:720px){.gbf-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
