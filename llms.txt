@@ -23,6 +23,7 @@
 - [예시 보기 · 자미두수](https://jinazen.com/report/sample/ziwei): 결제 전에 볼 수 있는 예시 결과
 - [예시 보기 · 타로운명수](https://jinazen.com/report/sample/tarot): 결제 전에 볼 수 있는 예시 결과
 - [진아젠 이야기](https://jinazen.com/story/): 진아젠의 생각과 김진아 대표 소개
+- [황금부리 이야기](https://jinazen.com/goldenbeak/): 명상아티스트 김진아가 쓰고 그린 동화에서 걸어 나온 하얀 오리 황금부리 · 어디서 만나나(속초 황금부리 상 · 굿즈 · 책) · 작가 김진아
 - [사업자 · 전문가](https://jinazen.com/business/): 내 공간에 운세그래프를 들이는 방법과 전문가용 앱 안내
 - [개인정보 처리방침](https://jinazen.com/privacy/)
 

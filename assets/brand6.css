@@ -1,0 +1,86 @@
+/* TASK-SITE-6 (2026-12-20) — 한국어 메인의 새 칸 셋(마법사를 소개합니다 · 황금부리 · 명상아티스트 김진아)과
+   새 화면 /goldenbeak/ 의 모양. style.css · home2.css · house7.css 는 그대로 두고 이 파일만 더한다.
+   구역 간격(.sec 의 위아래 여백)은 home2.css 그대로 쓴다 — 이 파일은 구역 바깥 여백을 건드리지 않는다.
+   색은 home2.css 의 변수(--ink · --ink-soft · --line · --ivory · --burri · --gold-ink)만 쓴다. */
+
+/* ── 마법사를 소개합니다 ── */
+.wz{list-style:none;margin:32px auto 0;padding:0;display:grid;gap:14px;max-width:420px;text-align:left}
+.wz-card{display:grid;grid-template-columns:72px 1fr;gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--ivory);min-width:0}
+.wz-pic{grid-row:span 2;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#e9e8e3;align-self:start}
+.wz-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.wz-initial{display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;color:var(--gold-ink);background:#F3EAD2}
+.wz-text{min-width:0}
+.wz-grade{font-size:12.5px;letter-spacing:.02em;color:var(--gold-ink);margin:0}
+.wz-name{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:2px 0 0;line-height:1.35}
+.wz-line{font-size:13.5px;color:var(--ink-soft);margin:4px 0 0;line-height:1.6}
+.wz-word{font-size:13.5px;color:var(--ink);margin:6px 0 0;line-height:1.6}
+.wz-go{grid-column:2;justify-self:start;margin-top:8px}
+.wz-card .btn.wz-go{min-height:44px}
+@media(min-width:720px){
+  .wz{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:20px}
+  /* 세 카드의 단추 줄을 맞춘다 — 한마디가 있는 카드 · 없는 카드가 섞여 있다 */
+  .wz-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 18px 22px}
+  .wz-pic{width:112px;height:112px;margin-bottom:10px;align-self:center;flex:none}
+  .wz-initial{font-size:40px}
+  .wz-text{margin-bottom:14px}
+  .wz-go{align-self:center;margin-top:auto}
+}
+
+/* ── 소원을 들어 주는 친구, 황금부리 ── */
+.gbk{background:#FBF5E1}
+.gbk-in{display:grid;gap:24px;align-items:center;text-align:left}
+.gbk-pic{position:relative;width:200px;margin:0 auto}
+.gbk-pic::before{content:"";position:absolute;left:50%;top:55%;width:100%;aspect-ratio:1;border-radius:50%;background:var(--burri);opacity:.9;transform:translate(-50%,-50%)}
+.gbk-pic img{position:relative;width:100%;height:auto;display:block}
+.gbk h2,.jn h2{text-align:left}
+.gbk-p{margin-top:16px;font-size:15.5px;color:var(--ink-soft);line-height:1.8;max-width:560px}
+.gbk-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;max-width:560px}
+.gbk-list li{display:grid;grid-template-columns:28px 1fr;gap:2px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px}
+.gbk-n{grid-row:span 2;font-size:20px;font-weight:300;line-height:1.2}
+.gbk-list b{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.gbk-list span:last-child{font-size:14px;color:var(--ink-soft);line-height:1.6}
+.gbk .acts,.jn .acts{justify-content:flex-start}
+@media(min-width:720px){
+  .gbk-in{grid-template-columns:300px 1fr;gap:56px}
+  .gbk-pic{width:300px;margin:0}
+}
+@media(min-width:960px){
+  .gbk-in{grid-template-columns:360px 1fr;gap:72px}
+  .gbk-pic{width:320px}  /* 파일 640px — 고해상도(2배) 화면에서도 늘려 그리지 않는 폭 */
+}
+
+/* ── 명상아티스트 김진아 ── */
+.jn{background:#F3EFE7}
+.jn-in{display:grid;gap:28px;align-items:center;text-align:left}
+.jn-pic{border-radius:14px;overflow:hidden;background:#e9e8e3;max-width:320px;width:100%;margin:0 auto;aspect-ratio:3/4}
+.jn-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.jn-p{margin-top:16px;font-size:15.5px;color:var(--ink-soft);line-height:1.8;max-width:560px}
+.jn-works{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px}
+.jn-works li{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px;min-width:0}
+.jn-works b{display:block;font-size:13px;letter-spacing:.08em;color:var(--gold-ink);font-weight:600}
+.jn-works span{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+@media(min-width:720px){
+  .jn-in{grid-template-columns:300px 1fr;gap:56px}
+  .jn-pic{margin:0;max-width:none}
+}
+@media(min-width:960px){.jn-in{grid-template-columns:360px 1fr;gap:72px}}
+
+/* ── 새 화면 /goldenbeak/ ── */
+.gbp-hero{padding-top:40px}
+.gbp-hero h1{font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;line-height:1.25;text-align:left}
+.gbp-lead{margin-top:14px;font-size:16px;color:var(--ink);line-height:1.8;max-width:560px}
+.gbp-meet{list-style:none;margin:28px auto 0;padding:0;display:grid;gap:16px;max-width:880px;text-align:left}
+.gbp-meet li{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+/* 사진은 자르지 않는다 — 원래 비율 그대로(황금부리 상 · 인형이 잘리지 않게 · §0) */
+.gbp-meet .pic{background:var(--paper-2);overflow:hidden}
+.gbp-meet .pic img{width:100%;height:auto;display:block}
+.gbp-meet .pic.book{display:flex;align-items:center;justify-content:center;padding:20px;height:240px;box-sizing:border-box}
+.gbp-meet .pic.book img{width:auto;height:100%;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gbp-meet .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gbp-meet .name{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.gbp-meet .desc{font-size:14px;color:var(--ink-soft);line-height:1.65}
+.gbp-meet .acts{margin-top:auto;padding-top:10px;justify-content:flex-start}
+@media(min-width:720px){.gbp-meet{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.gbp-sec h2{text-align:left}
+.gbp-sec .sub{margin-left:0;text-align:left}
+.gbp-sec .gbp-meet{margin-left:0}

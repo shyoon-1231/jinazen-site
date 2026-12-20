@@ -86,6 +86,8 @@
 <link rel="stylesheet" href="assets/home2.css">
 <!-- 🔴 TASK-SITE-4 — 「마법사의 집」 칸 하나의 모양(네 언어 같은 파일 · style.css · home2.css 그대로) -->
 <link rel="stylesheet" href="assets/house7.css">
+<!-- 🔴 TASK-SITE-6 — 마법사 소개 · 황금부리 · 김진아 칸의 모양(한국어 메인 · /goldenbeak/ 만 · style.css · home2.css 그대로) -->
+<link rel="stylesheet" href="assets/brand6.css">
 <!-- 🔴 TASK-SITE-2a — 옛 배너 셋(사진 미리 받기 · banner.js)을 걷었다. 첫 화면의 큰 그림은 황금부리 한 장이다. -->
 <link rel="preload" as="image" href="assets/img/burri_arms_up_640.webp" type="image/webp" fetchpriority="high">
 <!-- 🔴 **머리띠 첫 그림 — 지난번 답을 기억한다** (SITE-55 · 소유자 지적 2026-09-25)
@@ -220,14 +222,51 @@ var f=s.form,m="생년월일을 골라 주세요.";if(f)[].forEach.call(f.queryS
 
 <!-- ══ 2b (TASK-SITE-2b · 2026-12-06) — 글은 docs/content/web/site2b_문구_초안_20261206.md 글자 그대로(대표 확정). 날짜 · 정원 · 값은 적지 않는다. ══ -->
 
-<!-- ══ 상담 — 선생님 카드는 이름과 한 줄만(인사말 · 사진은 본인 확인 뒤). 버튼은 「준비 중」 ══ -->
+<!-- ══ 마법사를 소개합니다 (TASK-SITE-6 · 2026-12-20) — 옛 상담 칸(진용 한 분 · 이름과 한 줄 · 「준비 중」 단추 · 2b)을 바꿨다 ══
+     🔴 주소 조각 id="consult" 는 그대로 — 위 메뉴 · 접는 메뉴 · 아래 고정 메뉴의 「상담」 과 /story/ 의 메뉴가 여기로 온다.
+     🔴 차례 · 이름 · 등급 · 한 줄 · 한마디는 운영 마법사 화면(jinazen.com/report/house/teacher · 12-20 읽음)의 글자 그대로.
+        사진도 같은 파일 — 김진아 = jina_main_720.jpg(웹 static/teachers/jina.jpg 와 같은 바이트 · sha256 051a3802…) ·
+        진용 = wizard_jinyong_480.jpg(웹 static/teachers/jinyong.jpg 를 그대로 복사 · sha256 030a2ccd…).
+     🔴 「준비 중」 은 뺐다 — 운영 마법사 화면 · 두 분 프로필(?p=jina · ?p=jinyong)이 열려 있다(12-20 읽음 · 셋 다 200).
+        단추 「프로필 보기」 · 「마법사와 이야기하기」 는 웹 화면의 글자(house_copy teacher.profile_button · teacher.title).
+     🔴 마법사 윤담 — 글은 jinazen docs/content/teachers/마법사_윤담_소개글_v2_20261220.md 「카드」 절(이름 · 한 줄 · 한마디).
+        그림: 대표가 정한 파일(docs/assets/teachers/yundam/)이 아직 없어 머리글자 자리. 파일이 오면 wz-initial 자리를 다른 두 분처럼 img 로 바꾸고
+        그림 대신 읽는 글은 같은 문서 「그림 설명 글」(마법사 윤담과 하얀 강아지 가루) 그대로.
+        단추는 그리지 않는다 — 운영 마법사 화면에 윤담이 아직 없다(웹 TASK 따로). 생기면 ?p=<그 key> 로 같은 단추를 더한다. -->
 <section class="sec alt center" id="consult"><div class="wrap">
 <p class="eyebrow">상담</p>
-<h2>더 묻고 싶을 때, 선생님과 전화로</h2>
-<p class="sub">그래프를 함께 보며 이야기합니다.</p>
-<div class="grid one">
-<div class="tea"><div class="name">진용 선생님</div><div class="desc">1986년부터 명리 상담 · 사주명리 · 자미두수</div>
-<div class="acts"><span class="btn off wide" aria-disabled="true">준비 중</span></div></div>
+<h2>마법사를 소개합니다</h2>
+<ul class="wz" role="list">
+<li class="wz-card"><div class="wz-pic"><img src="assets/img/jina_main_720.jpg" alt="마법사 김진아" width="720" height="960" loading="lazy" decoding="async"></div>
+<div class="wz-text"><p class="wz-grade">명상아티스트 · 수석 마법사</p><h3 class="wz-name">마법사 김진아</h3><p class="wz-line">명상 상담 · 속초 진아젠 공간 방문</p></div>
+<a class="btn wz-go" href="https://jinazen.com/report/house/teacher?p=jina" aria-label="마법사 김진아 프로필 보기">프로필 보기</a></li>
+<li class="wz-card"><div class="wz-pic"><img src="assets/img/wizard_jinyong_480.jpg" alt="마법사 진용" width="480" height="480" loading="lazy" decoding="async"></div>
+<div class="wz-text"><p class="wz-grade">운명마법사</p><h3 class="wz-name">마법사 진용</h3><p class="wz-line">1986년부터 · 강원 속초</p><p class="wz-word">「수천 권의 책보다 천상의 진언이 참되다.」</p></div>
+<a class="btn wz-go" href="https://jinazen.com/report/house/teacher?p=jinyong" aria-label="마법사 진용 프로필 보기">프로필 보기</a></li>
+<li class="wz-card"><div class="wz-pic wz-initial" role="img" aria-label="마법사 윤담 — 사진 대신 이름 첫 글자">윤</div>
+<div class="wz-text"><p class="wz-grade">연금술사</p><h3 class="wz-name">마법사 윤담</h3><p class="wz-line">관상 · 사주 · 일과 사업 이야기 · 속초 진아젠</p><p class="wz-word">「흩어진 경험도 이으면 길이 됩니다.」</p></div></li>
+</ul>
+<p class="acts"><a class="btn fill" href="https://jinazen.com/report/house/teacher">마법사와 이야기하기</a></p>
+</div></section>
+
+<!-- ══ 소원을 들어 주는 친구, 황금부리 (TASK-SITE-6) — 글은 jinazen docs/content/brand/황금부리_진아젠_브랜드_키우기_제안_v0_20261220.md 「글 초안」 글자 그대로 ══
+     🔴 [확인] 이 붙은 글(동화 이야기 · 소원 비는 법)은 싣지 않았다. 「소원이 이루어집니다」 처럼 결과를 약속하는 글은 쓰지 않는다.
+     🔴 그림 = 원본 docs/content/brand/hwanggeumburi/hwanggeumburi_pose_03_hands_together.png(1000×1125)을
+        모양 · 색 그대로 640×720 WebP 로 줄인 것(첫 화면 burri_arms_up_640.webp 와 같은 방법 · 같은 비율). -->
+<section class="sec gbk" id="goldenbeak"><div class="wrap">
+<div class="gbk-in">
+<div class="gbk-pic"><img src="assets/img/burri_hands_together_640.webp" alt="두 손을 모은 황금부리 — 노란 부리와 갈색 장화, 머리 위에 주황 소라를 얹은 하얀 오리" width="640" height="720" loading="lazy" decoding="async"></div>
+<div class="gbk-text">
+<p class="eyebrow">황금부리</p>
+<h2>소원을 들어 주는 친구, 황금부리</h2>
+<p class="gbk-p">황금부리는 명상아티스트 김진아가 쓰고 그린 『어른을 위한 동화 황금부리』 에서 걸어 나온 하얀 오리입니다. 노란 부리와 갈색 장화, 머리 위의 주황 소라가 표지예요. 진아젠에서는 황금부리가 당신의 소원을 들어 줍니다.</p>
+<ol class="gbk-list">
+<li><span class="gbk-n" aria-hidden="true">①</span><b>누구인가요</b><span>동화 속 하얀 오리, 진아젠의 안내자</span></li>
+<li><span class="gbk-n" aria-hidden="true">②</span><b>무엇을 하나요</b><span>소원을 들어 줍니다. 소원을 한 문장으로 적어 오세요</span></li>
+<li><span class="gbk-n" aria-hidden="true">③</span><b>어디서 만나나요</b><span>속초 진아젠 공간의 황금부리 상, 굿즈, 그리고 책.</span></li>
+</ol>
+<p class="acts"><a class="btn burri" href="goldenbeak/">황금부리 이야기 보기</a></p>
+</div>
 </div>
 </div></section>
 
@@ -275,9 +314,29 @@ var f=s.form,m="생년월일을 골라 주세요.";if(f)[].forEach.call(f.queryS
 <div class="grid c3 slim" tabindex="0" role="group" aria-label="강의 세 가지 — 옆으로 넘겨 봅니다">
 <div class="tea"><div class="name">토요 특강</div><div class="desc">운세그래프 한 장으로 사주의 큰 흐름을 읽어 봅니다.</div><div class="role">진아젠 속초점</div></div>
 <div class="tea"><div class="name">사주 기초반</div><div class="desc">여덟 글자를 처음부터 차근차근 배웁니다.</div><div class="role">진아젠 속초점</div></div>
-<div class="tea"><div class="name">사주 중급반</div><div class="desc">진용 선생님과 함께 실제 풀이를 익힙니다.</div><div class="role">진아젠 속초점</div></div>
+<div class="tea"><div class="name">사주 중급반</div><div class="desc">마법사 진용과 함께 실제 풀이를 익힙니다.</div><div class="role">진아젠 속초점</div></div>
 </div>
 <p class="acts"><a class="btn" href="http://pf.kakao.com/_kkpxaX" target="_blank" rel="noopener noreferrer">문의 · 신청 접수</a></p>
+</div></section>
+
+<!-- ══ 명상아티스트 김진아 (TASK-SITE-6) — 제목 · 문단은 브랜드 제안 v0 「글 초안」 글자 그대로([확인] 「그 밖의 이력」 은 싣지 않음) ══
+     🔴 작품 넷의 이름(동화 · 명상록 · 그림 · 차)은 같은 문서 「1단계」 4. 각 작품 옆 글은 이 화면 · /story/ 에 이미 있는 글자에서만 가져왔다
+        (책 이름 · 「글 · 그림」 · 차 네 이름). 새로 지은 글 없음. 사진은 /story/ 와 같은 대표 사진. -->
+<section class="sec jn" id="jina"><div class="wrap">
+<div class="jn-in">
+<div class="jn-pic"><img src="assets/img/jina_main_720.jpg" alt="명상아티스트 김진아" width="720" height="960" loading="lazy" decoding="async"></div>
+<div class="jn-text">
+<h2>명상아티스트 김진아</h2>
+<p class="jn-p">글을 쓰고, 그림을 그리고, 차를 블렌딩하고, 명상을 안내합니다. 동화 『황금부리』 와 명상록 『당신이 찻잔을 들 때』 를 쓰고 그렸고, 해 · 달 · 별 · 조화의 이름을 담은 네 가지 차를 만들었습니다. 속초 영랑해변의 진아젠은 그 작품들이 한자리에 놓인 공간입니다.</p>
+<ul class="jn-works" aria-label="작품 넷">
+<li><b>동화</b><span>『어른을 위한 동화 황금부리』</span></li>
+<li><b>명상록</b><span>『당신이 찻잔을 들 때』</span></li>
+<li><b>그림</b><span>두 책의 글 · 그림</span></li>
+<li><b>차</b><span>천일차 · 천월차 · 자미차 · 쌍화차</span></li>
+</ul>
+<p class="acts"><a class="btn" href="story/#artist">명상을 위한 여정 보기</a></p>
+</div>
+</div>
 </div></section>
 
 <!-- ══ 진아젠 이야기 — 메인에는 요약만. 철학 글 · 네 걸음 · 김진아 대표 소개는 /story/ ══ -->
@@ -347,7 +406,7 @@ var f=s.form,m="생년월일을 골라 주세요.";if(f)[].forEach.call(f.queryS
 <div class="credits">
 <div class="cr"><b>기획</b><span>명상아티스트 김진아</span></div>
 <div class="cr"><b>개발</b><span>尹淡(윤담)</span></div>
-<div class="cr"><b>감수</b><span>진용 선생님</span></div>
+<div class="cr"><b>감수</b><span>마법사 진용</span></div>
 </div>
 <nav class="links" aria-label="안내">
 <a href="business/">사업자 · 전문가</a>
