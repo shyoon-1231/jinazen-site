@@ -49,6 +49,8 @@
 .gbk-n{grid-row:span 2;font-size:20px;font-weight:300;line-height:1.2}
 .gbk-list b{font-size:15px;font-weight:700;letter-spacing:-.02em}
 .gbk-list span:last-child{font-size:14px;color:var(--ink-soft);line-height:1.6}
+/* TASK-SITE-11 — /goldenbeak/ 큰 제목 아래 작은 한 줄(설정 문서 「한 줄」) */
+.gbk-line{margin-top:10px;font-size:15px;color:var(--gold-ink);line-height:1.6;max-width:560px}
 /* TASK-SITE-10 — 「진아젠에서는 …」 은 소개 문단 아래 한 줄로 따로 */
 .gbk-wish{margin-top:10px;font-size:15px;font-weight:600;color:var(--ink);line-height:1.7;max-width:560px}
 .gbk .acts,.jn .acts{justify-content:flex-start}
