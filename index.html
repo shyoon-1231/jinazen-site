@@ -231,9 +231,10 @@ var f=s.form,m="생년월일을 골라 주세요.";if(f)[].forEach.call(f.queryS
         단추 「프로필 보기」 · 「마법사와 이야기하기」 는 웹 화면의 글자(house_copy teacher.profile_button · teacher.title).
      🔴 마법사 윤담 — 글은 jinazen docs/content/teachers/마법사_윤담_소개글_v5_20261220.md(확정본) 「카드」 절(이름 · 한 줄 · 한마디) · SITE-6b 에서 v2 → v5.
      🔴 김진아 카드에는 한마디가 없다 — 운영 마법사 화면에도 없다(12-20 다시 읽음 · 웹 teachers.py word=""). 비워 둔 채 brand6.css 가 세 카드의 줄을 맞춘다.
-        그림: 대표가 준 그림(docs/assets/teachers/yundam/yundam_garu_original.jpg)이 12-20 에 왔다. 얼굴과 강아지를 한 정사각형에 함께 담으면
-        포스터 아래 보라 띠의 작은 글 줄이 빠지지 않아(SITE-6b 7번) 머리글자 자리를 그대로 두고 두 안(얼굴만 · 강아지만)을 보고했다.
-        대표가 고르면 wz-initial 자리를 다른 두 분처럼 img 로 바꾸고
+        그림 (SITE-6b 덧붙임 3 · 대표 18:40): wizard_yundam_480.webp = 대표가 준 그림(docs/assets/teachers/yundam/yundam_garu_original.jpg)에서
+        얼굴과 강아지가 함께 든 「둘 다」 안(원본 x0 y210 820×820 을 480×480 으로 줄이기만). 금지어가 든 포스터 큰 글 두 줄은 빠졌고,
+        보라 띠의 작은 글 「함께하는 소원…」 은 남는다 — 금지어가 아니고 카드 크기에서는 읽히지 않는다(대표 판단).
+        🔴 이 그림을 카드보다 크게 쓰는 자리(프로필 화면 등)에서는 띠 글이 읽히므로 「얼굴만」 안(jinazen docs/qa/web/captures_SITE6b_20261220/윤담그림_후보/cand_a_face.webp)을 쓴다.
         그림 대신 읽는 글은 「마법사 윤담과 하얀 강아지 가루」(SITE-6b 지시 그대로).
         단추는 그리지 않는다 — 운영 마법사 화면에 윤담이 아직 없다(웹 TASK 따로). 생기면 ?p=<그 key> 로 같은 단추를 더한다. -->
 <section class="sec alt center" id="consult"><div class="wrap">
@@ -246,7 +247,7 @@ var f=s.form,m="생년월일을 골라 주세요.";if(f)[].forEach.call(f.queryS
 <li class="wz-card"><div class="wz-pic"><img src="assets/img/wizard_jinyong_480.jpg" alt="마법사 진용" width="480" height="480" loading="lazy" decoding="async"></div>
 <div class="wz-text"><p class="wz-grade">운명마법사</p><h3 class="wz-name">마법사 진용</h3><p class="wz-line">1986년부터 · 강원 속초</p><p class="wz-word">「수천 권의 책보다 천상의 진언이 참되다.」</p></div>
 <a class="btn wz-go" href="https://jinazen.com/report/house/teacher?p=jinyong" aria-label="마법사 진용 프로필 보기">프로필 보기</a></li>
-<li class="wz-card"><div class="wz-pic wz-initial" role="img" aria-label="마법사 윤담 — 사진 대신 이름 첫 글자">윤</div>
+<li class="wz-card"><div class="wz-pic"><img src="assets/img/wizard_yundam_480.webp" alt="마법사 윤담과 하얀 강아지 가루" width="480" height="480" loading="lazy" decoding="async"></div>
 <div class="wz-text"><p class="wz-grade">연금술사</p><h3 class="wz-name">마법사 윤담</h3><p class="wz-line">인생의 흐름을 함께 읽습니다 · 관상 · 사주 · 일과 사업 · 속초 진아젠</p><p class="wz-word">「흩어진 경험도 이으면 길이 됩니다.」</p></div></li>
 </ul>
 <p class="acts"><a class="btn fill" href="https://jinazen.com/report/house/teacher">마법사와 이야기하기</a></p>
