@@ -16,3 +16,10 @@
 /* 영 · 일 · 중 · 처리방침 쪽(style.css) — 별 그림(28px · 그림 안에 여백이 있다)을 영문 줄 가운데 높이로 올리고
    별과 글자 사이를 한국어 쪽과 같게 맞춘다. 별 그림 자체는 그대로. */
 .brand img.brand-star-img{transform:translateY(-6px);margin-right:-7px}
+
+/* 영 · 일 · 중 첫 화면 배너 ① — 글꼴로 쓴 흰 「JINAZEN」 을 흰색 원본 로고로(대표 2026-12-23). h1 은 그대로 남긴다(대체 글이 이름).
+   높이 1.9em — 로고의 영문 줄(그림 높이의 0.38)이 지금 글자의 대문자 높이(약 0.72em)와 같아지는 값. 글자 크기 규칙(clamp)을 그대로 따른다.
+   일본어 판은 큰 「ジナゼン」 글은 그대로 두고 옆의 작은 「JINAZEN」 자리만 바꾼다(그 자리의 글자 크기를 따른다).
+   그림자는 지금 글자의 text-shadow 와 같은 값 — 모양 · 색은 그대로. */
+.philo .line2 img.banner-logo{height:1.9em;width:auto;display:inline-block;vertical-align:middle;
+  filter:drop-shadow(0 2px 30px rgba(0,0,0,.55))}
